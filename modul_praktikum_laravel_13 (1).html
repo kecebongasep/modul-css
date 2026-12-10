@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Praktikum Dasar Laravel 13 — CRUD Relasi 1-to-Many</title>
+    <!-- Bootstrap 5.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 64px;
+            padding-bottom: 84px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* Container slide utama */
+        .slide-wrapper {
+            max-width: 1020px;
+            margin: 0 auto;
+        }
+
+        .slide-item {
+            display: none;
+        }
+
+        .slide-item.active {
+            display: block;
+        }
+
+        .slide-card {
+            min-height: calc(100vh - 175px);
+        }
+
+        /* Styling blok kode */
+        .code-block {
+            border-radius: 0.375rem;
+            overflow: hidden;
+            border: 1px solid #334155;
+            margin-bottom: 1rem;
+        }
+
+        .code-header {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.82rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .code-block pre {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0.9rem 1rem;
+            font-size: 0.85rem;
+            line-height: 1.55;
+            overflow-x: auto;
+            max-height: 460px;
+        }
+
+        .btn-copy {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+        }
+
+        /* Daftar slide di offcanvas */
+        .slide-nav-btn.active {
+            background-color: #0d6efd;
+            color: #ffffff;
+            border-color: #0d6efd;
+        }
+
+        /* Progress bar tipis di atas footer */
+        .footer-progress {
+            height: 4px;
+            border-radius: 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header / Navbar Atas -->
+<nav class="navbar bg-white border-bottom fixed-top py-2">
+    <div class="container-fluid slide-wrapper d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSlides" aria-controls="offcanvasSlides">
+                Daftar Slide
+            </button>
+            <span class="navbar-brand mb-0 h6 fw-semibold text-truncate" style="max-width: 55vw;">
+                Modul Praktikum Laravel 13
+            </span>
+        </div>
+        <span class="badge text-bg-light border text-dark fw-medium px-3 py-2" id="topSlideIndicator">
+            Slide 1 / 18
+        </span>
+    </div>
+</nav>
+
+<!-- Offcanvas Daftar Slide -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSlides" aria-labelledby="offcanvasSlidesLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fs-6 fw-bold" id="offcanvasSlidesLabel">Daftar Isi Modul (18 Slide)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-2">
+        <div class="list-group list-group-flush" id="slideMenuList">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+    </div>
+</div>
+
+<!-- Konten Utama Slide -->
+<main class="container-fluid py-3">
+    <div class="slide-wrapper">
+        <div class="card bg-white border shadow-sm slide-card">
+            <div class="card-body p-4 p-md-5">
+
+                <!-- ==================== SLIDE 1 ==================== -->
+                <section class="slide-item active" data-title="Sampul Modul">
+                    <div class="py-3">
+                        <span class="badge text-bg-primary mb-3">Modul Praktikum Dasar</span>
+                        <h1 class="display-6 fw-bold text-dark mb-2">Modul Praktikum Dasar Laravel 13: CRUD Relasi One-to-Many (Kategori &amp; Produk)</h1>
+                        <p class="lead text-secondary mb-4">
+                            Membangun aplikasi katalog produk minimalis dengan fitur Full CRUD untuk 2 tabel berelasi serta upload, ganti, dan hapus gambar produk.
+                        </p>
+
+                        <hr class="my-4">
+
+                        <h6 class="fw-bold text-uppercase text-secondary small mb-2">Target Belajar</h6>
+                        <ul class="mb-4">
+                            <li>Memahami alur kerja dasar <strong>MVC</strong> (Route &rarr; Controller &rarr; Model &rarr; View) di Laravel 13.</li>
+                            <li>Merancang relasi database <strong>One-to-Many</strong> dengan Migration &amp; Eloquent PHP Attributes (<code>#[Table]</code>, <code>#[Fillable]</code>).</li>
+                            <li>Membangun <strong>Full CRUD</strong> dengan routing manual, validasi form, upload gambar ke storage, dan tampilan <strong>Blade + Bootstrap 5</strong>.</li>
+                        </ul>
+
+                        <h6 class="fw-bold text-uppercase text-secondary small mb-3">Stack Teknologi</h6>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Laragon</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">PHP 8.3+</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">MySQL</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Laravel 13</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Blade + Bootstrap 5 CDN</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Tanpa Autentikasi &amp; Starter Kit</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Routing Manual</span>
+                        </div>
+
+                        <div class="alert alert-secondary mb-0" role="alert">
+                            <strong>Panduan Navigasi:</strong> Gunakan tombol <strong>Sebelumnya</strong> / <strong>Selanjutnya</strong> di bagian bawah, tombol panah <strong>Kiri (&larr;) / Kanan (&rarr;)</strong> pada keyboard, atau klik <strong>Daftar Slide</strong> di pojok kiri atas untuk melompat ke slide tertentu.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 2 (BARU) ==================== -->
+                <section class="slide-item" data-title="Alur Kerja MVC di Laravel">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Alur Kerja MVC di Laravel (Route &rarr; Controller &rarr; Model &rarr; View)</h2>
+                    <p class="mb-3">
+                        Laravel menggunakan pola arsitektur <strong>MVC (Model-View-Controller)</strong> untuk memisahkan logika aplikasi, pengelolaan data, dan tampilan antarmuka agar kode tetap rapi serta mudah dipelihara.
+                    </p>
+
+                    <!-- Diagram Alur Horizontal / Responsif -->
+                    <div class="row g-2 align-items-center text-center mb-4">
+                        <div class="col-12 col-md">
+                            <div class="card border-primary h-100">
+                                <div class="card-body p-2">
+                                    <div class="fw-bold text-primary small">1. Route</div>
+                                    <div class="text-secondary" style="font-size: 0.78rem;">Menerima URL dari browser &amp; meneruskan ke Controller.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-auto text-secondary fw-bold">
+                            <span class="d-none d-md-inline">&rarr;</span>
+                            <span class="d-inline d-md-none">&darr;</span>
+                        </div>
+                        <div class="col-12 col-md">
+                            <div class="card border-dark h-100">
+                                <div class="card-body p-2">
+                                    <div class="fw-bold text-dark small">2. Controller</div>
+                                    <div class="text-secondary" style="font-size: 0.78rem;">Mengatur logika, validasi, &amp; meminta data ke Model.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-auto text-secondary fw-bold">
+                            <span class="d-none d-md-inline">&harr;</span>
+                            <span class="d-inline d-md-none">&updownarrow;</span>
+                        </div>
+                        <div class="col-12 col-md">
+                            <div class="card border-success h-100">
+                                <div class="card-body p-2">
+                                    <div class="fw-bold text-success small">3. Model &amp; DB</div>
+                                    <div class="text-secondary" style="font-size: 0.78rem;">Berinteraksi dengan tabel MySQL (Eloquent).</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-auto text-secondary fw-bold">
+                            <span class="d-none d-md-inline">&rarr;</span>
+                            <span class="d-inline d-md-none">&darr;</span>
+                        </div>
+                        <div class="col-12 col-md">
+                            <div class="card border-info h-100">
+                                <div class="card-body p-2">
+                                    <div class="fw-bold text-info-emphasis small">4. View (Blade)</div>
+                                    <div class="text-secondary" style="font-size: 0.78rem;">Menampilkan data menjadi halaman HTML ke browser.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh Nyata -->
+                    <div class="alert alert-light border mb-4 small">
+                        <strong>Contoh Nyata saat pengguna membuka <code>http://127.0.0.1:8000/produk</code>:</strong>
+                        <ol class="mb-0 mt-1">
+                            <li><code>routes/web.php</code> mencocokkan URL <code>GET /produk</code> dan memanggil <code>ProdukController@index</code>.</li>
+                            <li><code>ProdukController</code> meminta seluruh data produk beserta kategorinya melalui Model <code>Produk</code>.</li>
+                            <li>Model <code>Produk</code> mengambil data dari tabel <code>produk</code> &amp; <code>kategori</code> di MySQL, lalu mengembalikannya ke Controller.</li>
+                            <li>Controller mengirim data tersebut ke View <code>resources/views/produk/index.blade.php</code> untuk dirender sebagai tabel Bootstrap di browser.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Tabel Lokasi Folder Penting -->
+                    <h6 class="fw-bold mb-2">Lokasi Folder &amp; File Penting di Proyek Laravel 13</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="34%">Lokasi</th>
+                                    <th>Peran Utama</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>routes/web.php</code></td>
+                                    <td>Mendaftarkan seluruh alamat URL (route) aplikasi web.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>app/Http/Controllers/</code></td>
+                                    <td>Menyimpan class Controller pengelola logika CRUD &amp; validasi.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>app/Models/</code></td>
+                                    <td>Menyimpan class Model Eloquent &amp; definisi relasi antar tabel.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>database/migrations/</code></td>
+                                    <td>Menyimpan file skema pembuatan/perubahan tabel database.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>resources/views/</code></td>
+                                    <td>Menyimpan file tampilan antarmuka berformat <code>.blade.php</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>storage/app/public/</code></td>
+                                    <td>Menyimpan file unggahan pengguna (seperti gambar produk).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 3 ==================== -->
+                <section class="slide-item" data-title="Studi Kasus & Rancangan Database">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Studi Kasus &amp; Rancangan Database (2 Tabel One-to-Many)</h2>
+                    <p class="mb-3">
+                        Kita akan membangun aplikasi <strong>Toko Produk</strong> dengan 2 tabel berelasi <strong>One-to-Many</strong>: satu <code>kategori</code> dapat memiliki banyak <code>produk</code>, dan setiap <code>produk</code> dimiliki oleh satu <code>kategori</code>.
+                    </p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100 border">
+                                <div class="card-header bg-light fw-bold">Tabel: <code>kategori</code> (Induk / 1)</div>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Kolom</th>
+                                                <th>Tipe Data</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>id</code></td>
+                                                <td>BIGINT</td>
+                                                <td>Primary Key, Auto Increment</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>nama</code></td>
+                                                <td>VARCHAR(255)</td>
+                                                <td>Wajib diisi</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>deskripsi</code></td>
+                                                <td>TEXT</td>
+                                                <td>Nullable (opsional)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>timestamps</code></td>
+                                                <td>TIMESTAMP</td>
+                                                <td><code>created_at</code> &amp; <code>updated_at</code></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100 border">
+                                <div class="card-header bg-light fw-bold">Tabel: <code>produk</code> (Anak / Many)</div>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Kolom</th>
+                                                <th>Tipe Data</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>id</code></td>
+                                                <td>BIGINT</td>
+                                                <td>Primary Key, Auto Increment</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>kategori_id</code></td>
+                                                <td>BIGINT</td>
+                                                <td>FK &rarr; <code>kategori.id</code> (Cascade Delete)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>nama</code></td>
+                                                <td>VARCHAR(255)</td>
+                                                <td>Wajib diisi</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>harga</code></td>
+                                                <td>INTEGER</td>
+                                                <td>Harga satuan (Rupiah)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>stok</code></td>
+                                                <td>INTEGER</td>
+                                                <td>Default: 0</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>gambar</code></td>
+                                                <td>VARCHAR(255)</td>
+                                                <td>Nullable (path file gambar)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>timestamps</code></td>
+                                                <td>TIMESTAMP</td>
+                                                <td><code>created_at</code> &amp; <code>updated_at</code></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border mb-0">
+                        <strong>Cakupan Fitur:</strong> Full CRUD untuk <strong>Kategori</strong> (lihat, tambah, edit, hapus) dan Full CRUD untuk <strong>Produk</strong> (lihat beserta thumbnail &amp; nama kategori, tambah + upload gambar, edit + ganti gambar, serta hapus data sekaligus file gambarnya).
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 4 ==================== -->
+                <section class="slide-item" data-title="Persiapan Lingkungan">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Persiapan Lingkungan (Laragon, PHP 8.3+, MySQL, Composer)</h2>
+                    <p class="mb-3">
+                        <strong>Laragon Full</strong> sudah menyertakan Web Server (Apache/Nginx), database <strong>MySQL</strong>, dan <strong>Composer</strong> secara bawaan. Syarat utama Laravel 13 adalah versi PHP minimal <strong>8.3</strong> (mendukung PHP 8.3&ndash;8.5).
+                    </p>
+
+                    <p class="mb-2 fw-semibold">1. Cek Versi PHP &amp; Composer di Terminal Laragon:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal Laragon</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php -v
+composer -V</code></pre>
+                    </div>
+
+                    <div class="alert alert-info mb-3" role="alert">
+                        <strong>Cara Ganti Versi PHP di Laragon (jika masih &lt; 8.3):</strong><br>
+                        Unduh PHP 8.3 / 8.4 (<em>Thread Safe ZIP</em>) dari <code>windows.php.net</code>, ekstrak foldernya ke <code>C:\laragon\bin\php\</code>, lalu klik kanan ikon tray Laragon &rarr; <strong>PHP</strong> &rarr; <strong>Version</strong> &rarr; pilih PHP 8.3+.
+                    </div>
+
+                    <p class="mb-2 fw-semibold">2. Pasang Laravel Installer secara global (cukup sekali):</p>
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>Terminal Laragon</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>composer global require laravel/installer</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 5 ==================== -->
+                <section class="slide-item" data-title="Instalasi Proyek Laravel 13">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Instalasi Proyek Laravel 13 (<code>laravel new</code>)</h2>
+
+                    <p class="mb-2"><strong>1. Masuk ke folder <code>www</code> Laragon dan buat proyek baru:</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal Laragon</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>cd C:\laragon\www
+laravel new toko-produk</code></pre>
+                    </div>
+
+                    <p class="mb-2"><strong>2. Panduan memilih opsi interaktif <code>laravel new</code>:</strong></p>
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Pertanyaan Prompt</th>
+                                    <th>Pilihan</th>
+                                    <th>Alasan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Would you like to install a starter kit?</td>
+                                    <td><strong>None</strong></td>
+                                    <td>Minimalis tanpa autentikasi &amp; tanpa setup Vite/Node.js.</td>
+                                </tr>
+                                <tr>
+                                    <td>Which testing framework do you prefer?</td>
+                                    <td><strong>Pest</strong> / <strong>PHPUnit</strong></td>
+                                    <td>Bebas pilih salah satu.</td>
+                                </tr>
+                                <tr>
+                                    <td>Which database will your application use?</td>
+                                    <td><strong>MySQL</strong></td>
+                                    <td>Sesuai database bawaan Laragon.</td>
+                                </tr>
+                                <tr>
+                                    <td>Run default database migrations?</td>
+                                    <td><strong>No</strong></td>
+                                    <td>Kita atur database <code>.env</code> terlebih dahulu.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="mb-2"><strong>3. Masuk ke folder proyek dan cek versi Laravel:</strong></p>
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>cd toko-produk
+php artisan --version</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 6 ==================== -->
+                <section class="slide-item" data-title="Konfigurasi .env & Storage Link">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Konfigurasi Database <code>.env</code> &amp; Storage Link</h2>
+
+                    <p class="mb-2"><strong>1. Buat Database di Laragon:</strong> Klik <strong>Start All</strong> di Laragon, buka <strong>HeidiSQL</strong> atau <strong>phpMyAdmin</strong>, lalu buat database kosong bernama <code>toko_produk</code>.</p>
+
+                    <p class="mb-2"><strong>2. Sesuaikan koneksi MySQL di file <code>.env</code>:</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>.env</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=toko_produk
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+                    </div>
+
+                    <p class="mb-2"><strong>3. Buat Symbolic Link Storage:</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan storage:link</code></pre>
+                    </div>
+                    <p class="text-secondary small mb-0">
+                        Perintah ini menghubungkan folder <code>storage/app/public</code> ke <code>public/storage</code> agar gambar produk yang diunggah dapat diakses dan ditampilkan oleh browser.
+                    </p>
+                </section>
+
+                <!-- ==================== SLIDE 7 ==================== -->
+                <section class="slide-item" data-title="Membuat Model & Migration">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Membuat Model &amp; Migration</h2>
+                    <p class="mb-3">
+                        Gunakan perintah Artisan <code>make:model</code> dengan opsi <code>-m</code> untuk membuat file <strong>Model</strong> sekaligus file <strong>Migration</strong>-nya. Pastikan <code>Kategori</code> dibuat lebih dulu sebelum <code>Produk</code> agar urutan timestamp migration tabel induk (<code>kategori</code>) dieksekusi sebelum tabel anak (<code>produk</code>) yang memiliki <em>Foreign Key</em>.
+                    </p>
+
+                    <div class="code-block mb-4">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan make:model Kategori -m
+php artisan make:model Produk -m</code></pre>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">File yang Dihasilkan:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Jenis</th>
+                                    <th>Lokasi File</th>
+                                    <th>Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Model</td>
+                                    <td><code>app/Models/Kategori.php</code></td>
+                                    <td>Representasi tabel induk <code>kategori</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Model</td>
+                                    <td><code>app/Models/Produk.php</code></td>
+                                    <td>Representasi tabel anak <code>produk</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Migration</td>
+                                    <td><code>database/migrations/xxxx_create_kategoris_table.php</code></td>
+                                    <td>Skema tabel <code>kategori</code> (dijalankan lebih dulu).</td>
+                                </tr>
+                                <tr>
+                                    <td>Migration</td>
+                                    <td><code>database/migrations/xxxx_create_produks_table.php</code></td>
+                                    <td>Skema tabel <code>produk</code> dengan Foreign Key ke <code>kategori</code>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 8 ==================== -->
+                <section class="slide-item" data-title="Menulis Schema Migration">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Menulis Schema Migration (<code>kategori</code> &amp; <code>produk</code>)</h2>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-mig-kategori" type="button" role="tab">1. Migration Kategori</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-mig-produk" type="button" role="tab">2. Migration Produk</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content mb-3">
+                        <div class="tab-pane fade show active" id="tab-mig-kategori" role="tabpanel">
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>database/migrations/xxxx_create_kategoris_table.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('kategori', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;string('nama');
+            $table-&gt;text('deskripsi')-&gt;nullable();
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('kategori');
+    }
+};</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="tab-mig-produk" role="tabpanel">
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>database/migrations/xxxx_create_produks_table.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('produk', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;foreignId('kategori_id')
+                  -&gt;constrained('kategori')
+                  -&gt;cascadeOnDelete();
+            $table-&gt;string('nama');
+            $table-&gt;integer('harga');
+            $table-&gt;integer('stok')-&gt;default(0);
+            $table-&gt;string('gambar')-&gt;nullable();
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('produk');
+    }
+};</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="mb-2 fw-semibold">Jalankan migrasi untuk membentuk tabel di MySQL:</p>
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan migrate</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 9 ==================== -->
+                <section class="slide-item" data-title="Model & Relasi Eloquent (Attributes)">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Model &amp; Relasi Eloquent (PHP Attributes Laravel 13)</h2>
+                    <p class="mb-3">
+                        Di Laravel 13, konfigurasi nama tabel dan kolom <em>mass assignment</em> dapat ditulis menggunakan <strong>PHP Attributes</strong> native <code>#[Table('...')]</code> dan <code>#[Fillable([...])]</code> di atas class Model, menggantikan properti klasik <code>protected $table</code> dan <code>protected $fillable</code>.
+                    </p>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-model-kategori" type="button" role="tab">app/Models/Kategori.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-model-produk" type="button" role="tab">app/Models/Produk.php</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="tab-model-kategori" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>app/Models/Kategori.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+#[Table('kategori')]
+#[Fillable(['nama', 'deskripsi'])]
+class Kategori extends Model
+{
+    public function produks(): HasMany
+    {
+        return $this-&gt;hasMany(Produk::class, 'kategori_id');
+    }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="tab-model-produk" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>app/Models/Produk.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[Table('produk')]
+#[Fillable(['kategori_id', 'nama', 'harga', 'stok', 'gambar'])]
+class Produk extends Model
+{
+    public function kategori(): BelongsTo
+    {
+        return $this-&gt;belongsTo(Kategori::class, 'kategori_id');
+    }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 10 ==================== -->
+                <section class="slide-item" data-title="Routing Manual (routes/web.php)">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Routing Manual (<code>routes/web.php</code>)</h2>
+                    <p class="mb-3">
+                        Kita menulis route satu per satu secara manual (bukan <code>Route::resource</code>) agar pemula dapat melihat secara eksplisit hubungan antara <strong>HTTP Method</strong> (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), URL, method Controller, dan <strong>route name</strong> (<code>-&gt;name(...)</code>).
+                    </p>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>routes/web.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;?php
+
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\ProdukController;
+use Illuminate\Support\Facades\Route;
+
+// Redirect halaman utama ke daftar produk
+Route::get('/', function () {
+    return redirect()-&gt;route('produk.index');
+});
+
+// Routing Manual CRUD Kategori
+Route::get('/kategori', [KategoriController::class, 'index'])-&gt;name('kategori.index');
+Route::get('/kategori/create', [KategoriController::class, 'create'])-&gt;name('kategori.create');
+Route::post('/kategori', [KategoriController::class, 'store'])-&gt;name('kategori.store');
+Route::get('/kategori/{kategori}/edit', [KategoriController::class, 'edit'])-&gt;name('kategori.edit');
+Route::put('/kategori/{kategori}', [KategoriController::class, 'update'])-&gt;name('kategori.update');
+Route::delete('/kategori/{kategori}', [KategoriController::class, 'destroy'])-&gt;name('kategori.destroy');
+
+// Routing Manual CRUD Produk
+Route::get('/produk', [ProdukController::class, 'index'])-&gt;name('produk.index');
+Route::get('/produk/create', [ProdukController::class, 'create'])-&gt;name('produk.create');
+Route::post('/produk', [ProdukController::class, 'store'])-&gt;name('produk.store');
+Route::get('/produk/{produk}/edit', [ProdukController::class, 'edit'])-&gt;name('produk.edit');
+Route::put('/produk/{produk}', [ProdukController::class, 'update'])-&gt;name('produk.update');
+Route::delete('/produk/{produk}', [ProdukController::class, 'destroy'])-&gt;name('produk.destroy');</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 11 ==================== -->
+                <section class="slide-item" data-title="Controller Kategori Full CRUD">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Controller Kategori Full CRUD (<code>KategoriController.php</code>)</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal — Buat Controller</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan make:controller KategoriController</code></pre>
+                    </div>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>app/Http/Controllers/KategoriController.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Kategori;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class KategoriController extends Controller
+{
+    public function index()
+    {
+        $kategoris = Kategori::withCount('produks')-&gt;latest()-&gt;get();
+
+        return view('kategori.index', compact('kategoris'));
+    }
+
+    public function create()
+    {
+        return view('kategori.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request-&gt;validate([
+            'nama'      =&gt; 'required|string|max:255',
+            'deskripsi' =&gt; 'nullable|string',
+        ]);
+
+        Kategori::create($validated);
+
+        return redirect()
+            -&gt;route('kategori.index')
+            -&gt;with('success', 'Kategori berhasil ditambahkan.');
+    }
+
+    public function edit(Kategori $kategori)
+    {
+        return view('kategori.edit', compact('kategori'));
+    }
+
+    public function update(Request $request, Kategori $kategori)
+    {
+        $validated = $request-&gt;validate([
+            'nama'      =&gt; 'required|string|max:255',
+            'deskripsi' =&gt; 'nullable|string',
+        ]);
+
+        $kategori-&gt;update($validated);
+
+        return redirect()
+            -&gt;route('kategori.index')
+            -&gt;with('success', 'Kategori berhasil diperbarui.');
+    }
+
+    public function destroy(Kategori $kategori)
+    {
+        foreach ($kategori-&gt;produks as $produk) {
+            if ($produk-&gt;gambar) {
+                Storage::disk('public')-&gt;delete($produk-&gt;gambar);
+            }
+        }
+
+        $kategori-&gt;delete();
+
+        return redirect()
+            -&gt;route('kategori.index')
+            -&gt;with('success', 'Kategori berhasil dihapus.');
+    }
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 12 ==================== -->
+                <section class="slide-item" data-title="Controller Produk Full CRUD + Gambar">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Controller Produk Full CRUD + Upload Gambar (<code>ProdukController.php</code>)</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal — Buat Controller</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan make:controller ProdukController</code></pre>
+                    </div>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>app/Http/Controllers/ProdukController.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Kategori;
+use App\Models\Produk;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class ProdukController extends Controller
+{
+    public function index()
+    {
+        $produks = Produk::with('kategori')-&gt;latest()-&gt;get();
+
+        return view('produk.index', compact('produks'));
+    }
+
+    public function create()
+    {
+        $kategoris = Kategori::orderBy('nama')-&gt;get();
+
+        return view('produk.create', compact('kategoris'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request-&gt;validate([
+            'kategori_id' =&gt; 'required|exists:kategori,id',
+            'nama'        =&gt; 'required|string|max:255',
+            'harga'       =&gt; 'required|integer|min:0',
+            'stok'        =&gt; 'required|integer|min:0',
+            'gambar'      =&gt; 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        if ($request-&gt;hasFile('gambar')) {
+            $validated['gambar'] = $request-&gt;file('gambar')-&gt;store('produk', 'public');
+        }
+
+        Produk::create($validated);
+
+        return redirect()
+            -&gt;route('produk.index')
+            -&gt;with('success', 'Produk berhasil ditambahkan.');
+    }
+
+    public function edit(Produk $produk)
+    {
+        $kategoris = Kategori::orderBy('nama')-&gt;get();
+
+        return view('produk.edit', compact('produk', 'kategoris'));
+    }
+
+    public function update(Request $request, Produk $produk)
+    {
+        $validated = $request-&gt;validate([
+            'kategori_id' =&gt; 'required|exists:kategori,id',
+            'nama'        =&gt; 'required|string|max:255',
+            'harga'       =&gt; 'required|integer|min:0',
+            'stok'        =&gt; 'required|integer|min:0',
+            'gambar'      =&gt; 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        if ($request-&gt;hasFile('gambar')) {
+            if ($produk-&gt;gambar) {
+                Storage::disk('public')-&gt;delete($produk-&gt;gambar);
+            }
+            $validated['gambar'] = $request-&gt;file('gambar')-&gt;store('produk', 'public');
+        }
+
+        $produk-&gt;update($validated);
+
+        return redirect()
+            -&gt;route('produk.index')
+            -&gt;with('success', 'Produk berhasil diperbarui.');
+    }
+
+    public function destroy(Produk $produk)
+    {
+        if ($produk-&gt;gambar) {
+            Storage::disk('public')-&gt;delete($produk-&gt;gambar);
+        }
+
+        $produk-&gt;delete();
+
+        return redirect()
+            -&gt;route('produk.index')
+            -&gt;with('success', 'Produk berhasil dihapus.');
+    }
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 13 (BARU) ==================== -->
+                <section class="slide-item" data-title="Mengenal Dasar Blade Templating">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Mengenal Dasar Blade Templating</h2>
+                    <p class="mb-3">
+                        <strong>Blade</strong> adalah mesin template bawaan Laravel. Fitur utamanya adalah <strong>Template Inheritance</strong> (pewarisan tampilan): kita cukup membuat satu kerangka utama (<em>Master Layout</em>) berisi HTML, Bootstrap CDN, dan Navbar, lalu halaman lain tinggal mengisi bagian kontennya saja.
+                    </p>
+
+                    <!-- Ilustrasi Visual Template Inheritance -->
+                    <div class="row g-3 align-items-center mb-4">
+                        <div class="col-md-5">
+                            <div class="card border-primary h-100">
+                                <div class="card-header bg-primary text-white py-1 small fw-semibold">
+                                    Master Layout: <code>layouts/app.blade.php</code>
+                                </div>
+                                <div class="card-body p-2 small">
+                                    <div class="bg-light border rounded p-2 mb-2 text-center text-secondary">Navbar &amp; Bootstrap CDN</div>
+                                    <div class="border border-primary border-dashed rounded p-2 text-center bg-primary-subtle text-primary-emphasis fw-semibold">
+                                        <code>@yield('content')</code><br>
+                                        <span class="fw-normal" style="font-size: 0.78rem;">(Slot kosong untuk isi halaman)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-center fw-bold text-secondary small">
+                            <span class="d-none d-md-inline">&larr; diisi oleh &larr;</span>
+                            <span class="d-inline d-md-none">&uarr; diisi oleh &uarr;</span>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="card border-success h-100">
+                                <div class="card-header bg-success text-white py-1 small fw-semibold">
+                                    Halaman Anak: <code>produk/index.blade.php</code>
+                                </div>
+                                <div class="card-body p-2 small">
+                                    <div class="mb-2"><code>@extends('layouts.app')</code></div>
+                                    <div class="border border-success rounded p-2 bg-success-subtle text-success-emphasis">
+                                        <code>@section('content')</code><br>
+                                        <span class="ms-2 text-dark">... Tabel Daftar Produk ...</span><br>
+                                        <code>@endsection</code>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Direktif Blade Utama -->
+                    <h6 class="fw-bold mb-2">Direktif Blade Utama yang Dipakai pada Modul Ini</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="30%">Direktif / Sintaks</th>
+                                    <th>Fungsi Singkat</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>@extends('layouts.app')</code></td>
+                                    <td>Memanggil Master Layout agar struktur HTML &amp; Navbar tidak ditulis berulang.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>@yield('content')</code></td>
+                                    <td>Menandai slot kosong pada Master Layout yang akan diisi halaman anak.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>@section(...)</code> ... <code>@endsection</code></td>
+                                    <td>Mengisi slot <code>@yield</code> yang bernama sama pada Master Layout.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>{{ $variabel }}</code></td>
+                                    <td>Menampilkan isi variabel PHP secara aman (otomatis mencegah XSS).</td>
+                                </tr>
+                                <tr>
+                                    <td><code>@csrf</code></td>
+                                    <td>Menyisipkan token keamanan wajib di dalam form agar tidak terkena error <code>419 Page Expired</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>@method('PUT')</code> / <code>@method('DELETE')</code></td>
+                                    <td>Memalsukan HTTP Method karena form HTML standar hanya mendukung <code>GET</code> dan <code>POST</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>@forelse</code> ... <code>@empty</code> ... <code>@endforelse</code></td>
+                                    <td>Melakukan perulangan data sekaligus menampilkan pesan otomatis jika data masih kosong.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>@error('...')</code> &amp; <code>old('...')</code></td>
+                                    <td>Menampilkan pesan gagal validasi per kolom serta menjaga input lama agar tidak hilang saat form gagal disimpan.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 14 ==================== -->
+                <section class="slide-item" data-title="Membuat Master Layout">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Membuat Master Layout (<code>resources/views/layouts/app.blade.php</code>)</h2>
+                    <p class="mb-3">
+                        Buat folder <code>resources/views/layouts/</code> lalu buat file <code>app.blade.php</code>. File ini memuat Bootstrap 5.3 via CDN, Navbar navigasi Produk &amp; Kategori, alert flash message <code>session('success')</code>, <code>@yield('title')</code>, dan <code>@yield('content')</code>.
+                    </p>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>resources/views/layouts/app.blade.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;@yield('title', 'Toko Produk')&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body class="bg-light"&gt;
+
+&lt;nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4"&gt;
+    &lt;div class="container"&gt;
+        &lt;a class="navbar-brand fw-semibold" href="{{ route('produk.index') }}"&gt;Toko Produk&lt;/a&gt;
+        &lt;button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"&gt;
+            &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;div class="collapse navbar-collapse" id="navbarNav"&gt;
+            &lt;ul class="navbar-nav ms-auto"&gt;
+                &lt;li class="nav-item"&gt;
+                    &lt;a class="nav-link {{ request()-&gt;routeIs('produk.*') ? 'active' : '' }}" href="{{ route('produk.index') }}"&gt;Produk&lt;/a&gt;
+                &lt;/li&gt;
+                &lt;li class="nav-item"&gt;
+                    &lt;a class="nav-link {{ request()-&gt;routeIs('kategori.*') ? 'active' : '' }}" href="{{ route('kategori.index') }}"&gt;Kategori&lt;/a&gt;
+                &lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;div class="container pb-5"&gt;
+    @if (session('success'))
+        &lt;div class="alert alert-success alert-dismissible fade show" role="alert"&gt;
+            {{ session('success') }}
+            &lt;button type="button" class="btn-close" data-bs-dismiss="alert"&gt;&lt;/button&gt;
+        &lt;/div&gt;
+    @endif
+
+    @yield('content')
+&lt;/div&gt;
+
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 15 ==================== -->
+                <section class="slide-item" data-title="View CRUD Kategori">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">View CRUD Kategori</h2>
+                    <p class="mb-3">
+                        Buat folder <code>resources/views/kategori/</code> lalu buat 3 file berikut: <code>index.blade.php</code>, <code>create.blade.php</code>, dan <code>edit.blade.php</code>.
+                    </p>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-vk-index" type="button" role="tab">index.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vk-create" type="button" role="tab">create.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vk-edit" type="button" role="tab">edit.blade.php</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- kategori/index.blade.php -->
+                        <div class="tab-pane fade show active" id="tab-vk-index" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/kategori/index.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Daftar Kategori')
+
+@section('content')
+&lt;div class="d-flex justify-content-between align-items-center mb-3"&gt;
+    &lt;h3 class="mb-0"&gt;Daftar Kategori&lt;/h3&gt;
+    &lt;a href="{{ route('kategori.create') }}" class="btn btn-primary"&gt;+ Tambah Kategori&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="table-responsive"&gt;
+        &lt;table class="table table-bordered table-hover align-middle mb-0"&gt;
+            &lt;thead class="table-light"&gt;
+                &lt;tr&gt;
+                    &lt;th width="5%"&gt;No&lt;/th&gt;
+                    &lt;th&gt;Nama Kategori&lt;/th&gt;
+                    &lt;th&gt;Deskripsi&lt;/th&gt;
+                    &lt;th width="15%"&gt;Jumlah Produk&lt;/th&gt;
+                    &lt;th width="18%"&gt;Aksi&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @forelse ($kategoris as $kategori)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                        &lt;td class="fw-semibold"&gt;{{ $kategori-&gt;nama }}&lt;/td&gt;
+                        &lt;td&gt;{{ $kategori-&gt;deskripsi ?? '-' }}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;span class="badge text-bg-secondary"&gt;{{ $kategori-&gt;produks_count }} Produk&lt;/span&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;a href="{{ route('kategori.edit', $kategori) }}" class="btn btn-sm btn-warning"&gt;Edit&lt;/a&gt;
+                            &lt;form action="{{ route('kategori.destroy', $kategori) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Hapus kategori ini? Semua produk di dalamnya juga akan terhapus!')"&gt;
+                                @csrf
+                                @method('DELETE')
+                                &lt;button type="submit" class="btn btn-sm btn-danger"&gt;Hapus&lt;/button&gt;
+                            &lt;/form&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                @empty
+                    &lt;tr&gt;
+                        &lt;td colspan="5" class="text-center text-muted py-4"&gt;Belum ada data kategori.&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforelse
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- kategori/create.blade.php -->
+                        <div class="tab-pane fade" id="tab-vk-create" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/kategori/create.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Tambah Kategori')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Tambah Kategori Baru&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('kategori.store') }}" method="POST"&gt;
+            @csrf
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Nama Kategori&lt;/label&gt;
+                &lt;input type="text" name="nama" value="{{ old('nama') }}"
+                       class="form-control @error('nama') is-invalid @enderror" required&gt;
+                @error('nama')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Deskripsi (Opsional)&lt;/label&gt;
+                &lt;textarea name="deskripsi" rows="3"
+                          class="form-control @error('deskripsi') is-invalid @enderror"&gt;{{ old('deskripsi') }}&lt;/textarea&gt;
+                @error('deskripsi')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan&lt;/button&gt;
+                &lt;a href="{{ route('kategori.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- kategori/edit.blade.php -->
+                        <div class="tab-pane fade" id="tab-vk-edit" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/kategori/edit.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Edit Kategori')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Edit Kategori&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('kategori.update', $kategori) }}" method="POST"&gt;
+            @csrf
+            @method('PUT')
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Nama Kategori&lt;/label&gt;
+                &lt;input type="text" name="nama" value="{{ old('nama', $kategori-&gt;nama) }}"
+                       class="form-control @error('nama') is-invalid @enderror" required&gt;
+                @error('nama')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Deskripsi (Opsional)&lt;/label&gt;
+                &lt;textarea name="deskripsi" rows="3"
+                          class="form-control @error('deskripsi') is-invalid @enderror"&gt;{{ old('deskripsi', $kategori-&gt;deskripsi) }}&lt;/textarea&gt;
+                @error('deskripsi')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan Perubahan&lt;/button&gt;
+                &lt;a href="{{ route('kategori.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 16 ==================== -->
+                <section class="slide-item" data-title="View Daftar Produk">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">View Daftar Produk (<code>resources/views/produk/index.blade.php</code>)</h2>
+                    <p class="mb-3">
+                        Buat folder <code>resources/views/produk/</code> lalu buat file <code>index.blade.php</code> untuk menampilkan thumbnail gambar (<code>asset('storage/' . $produk-&gt;gambar)</code>), badge nama kategori dari relasi, format harga Rupiah, tombol Edit, dan form Hapus.
+                    </p>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>resources/views/produk/index.blade.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>@extends('layouts.app')
+
+@section('title', 'Daftar Produk')
+
+@section('content')
+&lt;div class="d-flex justify-content-between align-items-center mb-3"&gt;
+    &lt;h3 class="mb-0"&gt;Daftar Produk&lt;/h3&gt;
+    &lt;a href="{{ route('produk.create') }}" class="btn btn-primary"&gt;+ Tambah Produk&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="table-responsive"&gt;
+        &lt;table class="table table-bordered table-hover align-middle mb-0"&gt;
+            &lt;thead class="table-light"&gt;
+                &lt;tr&gt;
+                    &lt;th width="5%"&gt;No&lt;/th&gt;
+                    &lt;th width="10%"&gt;Gambar&lt;/th&gt;
+                    &lt;th&gt;Nama Produk&lt;/th&gt;
+                    &lt;th&gt;Kategori&lt;/th&gt;
+                    &lt;th&gt;Harga&lt;/th&gt;
+                    &lt;th width="8%"&gt;Stok&lt;/th&gt;
+                    &lt;th width="16%"&gt;Aksi&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @forelse ($produks as $produk)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                        &lt;td class="text-center"&gt;
+                            @if ($produk-&gt;gambar)
+                                &lt;img src="{{ asset('storage/' . $produk-&gt;gambar) }}" alt="{{ $produk-&gt;nama }}"
+                                     width="60" height="60" class="rounded object-fit-cover border"&gt;
+                            @else
+                                &lt;span class="text-muted small"&gt;Tidak ada gambar&lt;/span&gt;
+                            @endif
+                        &lt;/td&gt;
+                        &lt;td class="fw-semibold"&gt;{{ $produk-&gt;nama }}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;span class="badge text-bg-info"&gt;{{ $produk-&gt;kategori-&gt;nama }}&lt;/span&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;Rp {{ number_format($produk-&gt;harga, 0, ',', '.') }}&lt;/td&gt;
+                        &lt;td&gt;{{ $produk-&gt;stok }}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;a href="{{ route('produk.edit', $produk) }}" class="btn btn-sm btn-warning"&gt;Edit&lt;/a&gt;
+                            &lt;form action="{{ route('produk.destroy', $produk) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Yakin ingin menghapus produk ini?')"&gt;
+                                @csrf
+                                @method('DELETE')
+                                &lt;button type="submit" class="btn btn-sm btn-danger"&gt;Hapus&lt;/button&gt;
+                            &lt;/form&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                @empty
+                    &lt;tr&gt;
+                        &lt;td colspan="7" class="text-center text-muted py-4"&gt;Belum ada data produk.&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforelse
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 17 ==================== -->
+                <section class="slide-item" data-title="View Form Tambah & Edit Produk">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">View Form Tambah &amp; Edit Produk</h2>
+
+                    <div class="alert alert-info py-2 small mb-3">
+                        <strong>Catatan Penting:</strong> Tag <code>&lt;form&gt;</code> yang mengunggah file wajib menggunakan atribut <code>enctype="multipart/form-data"</code>. Pada halaman Edit, kita juga menampilkan pratinjau gambar lama bila tersedia.
+                    </div>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-vp-create" type="button" role="tab">create.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vp-edit" type="button" role="tab">edit.blade.php</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- produk/create.blade.php -->
+                        <div class="tab-pane fade show active" id="tab-vp-create" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/produk/create.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Tambah Produk')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Tambah Produk Baru&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('produk.store') }}" method="POST" enctype="multipart/form-data"&gt;
+            @csrf
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Kategori&lt;/label&gt;
+                &lt;select name="kategori_id" class="form-select @error('kategori_id') is-invalid @enderror" required&gt;
+                    &lt;option value=""&gt;-- Pilih Kategori --&lt;/option&gt;
+                    @foreach ($kategoris as $kategori)
+                        &lt;option value="{{ $kategori-&gt;id }}" {{ old('kategori_id') == $kategori-&gt;id ? 'selected' : '' }}&gt;
+                            {{ $kategori-&gt;nama }}
+                        &lt;/option&gt;
+                    @endforeach
+                &lt;/select&gt;
+                @error('kategori_id')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Nama Produk&lt;/label&gt;
+                &lt;input type="text" name="nama" value="{{ old('nama') }}"
+                       class="form-control @error('nama') is-invalid @enderror" required&gt;
+                @error('nama')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Harga (Rp)&lt;/label&gt;
+                    &lt;input type="number" name="harga" value="{{ old('harga') }}" min="0"
+                           class="form-control @error('harga') is-invalid @enderror" required&gt;
+                    @error('harga')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Stok&lt;/label&gt;
+                    &lt;input type="number" name="stok" value="{{ old('stok', 0) }}" min="0"
+                           class="form-control @error('stok') is-invalid @enderror" required&gt;
+                    @error('stok')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Gambar Produk (Opsional, maks. 2MB)&lt;/label&gt;
+                &lt;input type="file" name="gambar" accept="image/*"
+                       class="form-control @error('gambar') is-invalid @enderror"&gt;
+                @error('gambar')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan&lt;/button&gt;
+                &lt;a href="{{ route('produk.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- produk/edit.blade.php -->
+                        <div class="tab-pane fade" id="tab-vp-edit" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/produk/edit.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Edit Produk')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Edit Produk&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('produk.update', $produk) }}" method="POST" enctype="multipart/form-data"&gt;
+            @csrf
+            @method('PUT')
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Kategori&lt;/label&gt;
+                &lt;select name="kategori_id" class="form-select @error('kategori_id') is-invalid @enderror" required&gt;
+                    &lt;option value=""&gt;-- Pilih Kategori --&lt;/option&gt;
+                    @foreach ($kategoris as $kategori)
+                        &lt;option value="{{ $kategori-&gt;id }}"
+                            {{ old('kategori_id', $produk-&gt;kategori_id) == $kategori-&gt;id ? 'selected' : '' }}&gt;
+                            {{ $kategori-&gt;nama }}
+                        &lt;/option&gt;
+                    @endforeach
+                &lt;/select&gt;
+                @error('kategori_id')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Nama Produk&lt;/label&gt;
+                &lt;input type="text" name="nama" value="{{ old('nama', $produk-&gt;nama) }}"
+                       class="form-control @error('nama') is-invalid @enderror" required&gt;
+                @error('nama')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Harga (Rp)&lt;/label&gt;
+                    &lt;input type="number" name="harga" value="{{ old('harga', $produk-&gt;harga) }}" min="0"
+                           class="form-control @error('harga') is-invalid @enderror" required&gt;
+                    @error('harga')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Stok&lt;/label&gt;
+                    &lt;input type="number" name="stok" value="{{ old('stok', $produk-&gt;stok) }}" min="0"
+                           class="form-control @error('stok') is-invalid @enderror" required&gt;
+                    @error('stok')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Ganti Gambar (Kosongkan jika tidak ingin mengubah)&lt;/label&gt;
+                @if ($produk-&gt;gambar)
+                    &lt;div class="mb-2"&gt;
+                        &lt;img src="{{ asset('storage/' . $produk-&gt;gambar) }}" alt="{{ $produk-&gt;nama }}"
+                             width="100" height="100" class="rounded object-fit-cover border"&gt;
+                    &lt;/div&gt;
+                @endif
+                &lt;input type="file" name="gambar" accept="image/*"
+                       class="form-control @error('gambar') is-invalid @enderror"&gt;
+                @error('gambar')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan Perubahan&lt;/button&gt;
+                &lt;a href="{{ route('produk.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 18 ==================== -->
+                <section class="slide-item" data-title="Menjalankan Aplikasi & Troubleshooting">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Menjalankan Aplikasi, Pengujian &amp; Troubleshooting Umum</h2>
+
+                    <p class="mb-2 fw-semibold">1. Jalankan Server Lokal:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan serve</code></pre>
+                    </div>
+                    <p class="small text-secondary mb-3">
+                        Akses melalui <code>http://127.0.0.1:8000</code> atau gunakan virtual host otomatis Laragon di <code>http://toko-produk.test</code>.
+                    </p>
+
+                    <h6 class="fw-bold mb-2">2. Alur Uji Coba Berurutan:</h6>
+                    <ol class="mb-4 small">
+                        <li class="mb-1">Buka menu <strong>Kategori</strong> (<code>/kategori</code>), uji tambah, edit, dan hapus kategori. Sisakan minimal 2 kategori aktif.</li>
+                        <li class="mb-1">Buka menu <strong>Produk</strong> (<code>/produk</code>), tambah produk baru dengan memilih kategori dan mengunggah gambar, lalu pastikan thumbnail tampil.</li>
+                        <li class="mb-1">Uji <strong>Edit Produk</strong> (ganti gambar baru) dan <strong>Hapus Produk</strong>, lalu periksa folder <code>storage/app/public/produk</code> untuk memastikan file gambar lama ikut terhapus.</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-2">3. Troubleshooting Kendala Umum:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm mb-0 small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="34%">Kendala / Error</th>
+                                    <th>Solusi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Gambar tidak tampil (<em>broken image</em>)</td>
+                                    <td>Jalankan <code>php artisan storage:link</code> agar folder <code>public/storage</code> terhubung ke <code>storage/app/public</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>419 Page Expired</code> saat submit form</td>
+                                    <td>Pastikan direktif <code>@csrf</code> sudah ditulis di dalam setiap tag <code>&lt;form method="POST"&gt;</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Gambar gagal terunggah (tersimpan <code>null</code>)</td>
+                                    <td>Pastikan tag <code>&lt;form&gt;</code> memiliki atribut <code>enctype="multipart/form-data"</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Error versi PHP saat <code>laravel new</code></td>
+                                    <td>Cek <code>php -v</code>; pastikan versi PHP aktif di Laragon minimal <strong>PHP 8.3</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Error <em>Foreign Key</em> saat <code>php artisan migrate</code></td>
+                                    <td>Pastikan file migration tabel <code>kategori</code> memiliki timestamp lebih awal dibanding tabel <code>produk</code>, dan parameter <code>constrained('kategori')</code> sudah sesuai nama tabel.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer Kontrol Tetap di Bawah -->
+<footer class="fixed-bottom bg-white border-top">
+    <div class="progress footer-progress">
+        <div class="progress-bar" id="slideProgressBar" role="progressbar" style="width: 5.56%;"></div>
+    </div>
+    <div class="container-fluid slide-wrapper py-2 d-flex justify-content-between align-items-center">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-3" id="btnPrev">
+            &larr; Sebelumnya
+        </button>
+        <span class="text-secondary small fw-medium" id="bottomSlideIndicator">
+            Slide 1 dari 18
+        </span>
+        <button type="button" class="btn btn-primary btn-sm px-3" id="btnNext">
+            Selanjutnya &rarr;
+        </button>
+    </div>
+</footer>
+
+<!-- Bootstrap 5.3 JS Bundle CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    (function () {
+        const slides = Array.from(document.querySelectorAll('.slide-item'));
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+
+        const topIndicator = document.getElementById('topSlideIndicator');
+        const bottomIndicator = document.getElementById('bottomSlideIndicator');
+        const progressBar = document.getElementById('slideProgressBar');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const slideMenuList = document.getElementById('slideMenuList');
+        const offcanvasEl = document.getElementById('offcanvasSlides');
+
+        // Bangun daftar menu slide di Offcanvas
+        slides.forEach((slide, index) => {
+            const title = slide.getAttribute('data-title') || `Slide ${index + 1}`;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'list-group-item list-group-item-action slide-nav-btn small py-2';
+            btn.textContent = `${index + 1}. ${title}`;
+            btn.addEventListener('click', () => {
+                goToSlide(index);
+                const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+                if (offcanvasInstance) {
+                    offcanvasInstance.hide();
+                }
+            });
+            slideMenuList.appendChild(btn);
+        });
+
+        const menuButtons = Array.from(slideMenuList.querySelectorAll('.slide-nav-btn'));
+
+        // Fungsi pindah slide
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+
+            slides[currentIndex].classList.remove('active');
+            currentIndex = index;
+            slides[currentIndex].classList.add('active');
+
+            const slideNum = currentIndex + 1;
+            topIndicator.textContent = `Slide ${slideNum} / ${totalSlides}`;
+            bottomIndicator.textContent = `Slide ${slideNum} dari ${totalSlides}`;
+            progressBar.style.width = `${(slideNum / totalSlides) * 100}%`;
+
+            btnPrev.disabled = currentIndex === 0;
+            btnNext.disabled = currentIndex === totalSlides - 1;
+
+            menuButtons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === currentIndex);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+        btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+        // Navigasi keyboard (ArrowLeft & ArrowRight)
+        document.addEventListener('keydown', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+            if (e.key === 'ArrowRight') {
+                goToSlide(currentIndex + 1);
+            } else if (e.key === 'ArrowLeft') {
+                goToSlide(currentIndex - 1);
+            }
+        });
+
+        // Fungsi Salin Kode (menggunakan textarea sementara + execCommand agar aman di iFrame)
+        function copyText(text, button) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                const originalText = button.textContent;
+                button.textContent = 'Tersalin!';
+                button.classList.remove('btn-outline-light');
+                button.classList.add('btn-success');
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('btn-success');
+                    button.classList.add('btn-outline-light');
+                }, 1500);
+            } catch (err) {
+                button.textContent = 'Gagal salin';
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        document.querySelectorAll('.btn-copy').forEach((button) => {
+            button.addEventListener('click', () => {
+                const codeBlock = button.closest('.code-block');
+                const codeEl = codeBlock ? codeBlock.querySelector('pre code') : null;
+                if (codeEl) {
+                    copyText(codeEl.textContent, button);
+                }
+            });
+        });
+
+        // Inisialisasi slide pertama
+        goToSlide(0);
+    })();
+</script>
+</body>
+</html>
