@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal &amp; Modul Praktikum Laravel 13 — 4 Relasi Database (Sistem Perpustakaan)</title>
+    <!-- Bootstrap 5.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 64px;
+            padding-bottom: 84px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* Container slide utama */
+        .slide-wrapper {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .slide-item {
+            display: none;
+        }
+
+        .slide-item.active {
+            display: block;
+        }
+
+        .slide-card {
+            min-height: calc(100vh - 175px);
+        }
+
+        /* Styling blok kode */
+        .code-block {
+            border-radius: 0.375rem;
+            overflow: hidden;
+            border: 1px solid #334155;
+            margin-bottom: 1rem;
+        }
+
+        .code-header {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.82rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .code-block pre {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0.9rem 1rem;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            overflow-x: auto;
+            max-height: 460px;
+        }
+
+        .btn-copy {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+        }
+
+        /* Daftar slide di offcanvas */
+        .slide-nav-btn.active {
+            background-color: #0d6efd;
+            color: #ffffff;
+            border-color: #0d6efd;
+        }
+
+        /* Progress bar tipis di atas footer */
+        .footer-progress {
+            height: 4px;
+            border-radius: 0;
+        }
+
+        .rel-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header / Navbar Atas -->
+<nav class="navbar bg-white border-bottom fixed-top py-2">
+    <div class="container-fluid slide-wrapper d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSlides" aria-controls="offcanvasSlides">
+                Daftar Slide
+            </button>
+            <span class="navbar-brand mb-0 h6 fw-semibold text-truncate" style="max-width: 55vw;">
+                Soal &amp; Modul Praktikum Laravel 13 (4 Relasi)
+            </span>
+        </div>
+        <span class="badge text-bg-light border text-dark fw-medium px-3 py-2" id="topSlideIndicator">
+            Slide 1 / 20
+        </span>
+    </div>
+</nav>
+
+<!-- Offcanvas Daftar Slide -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSlides" aria-labelledby="offcanvasSlidesLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fs-6 fw-bold" id="offcanvasSlidesLabel">Daftar Isi Modul (20 Slide)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-2">
+        <div class="list-group list-group-flush" id="slideMenuList">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+    </div>
+</div>
+
+<!-- Konten Utama Slide -->
+<main class="container-fluid py-3">
+    <div class="slide-wrapper">
+        <div class="card bg-white border shadow-sm slide-card">
+            <div class="card-body p-4 p-md-5">
+
+                <!-- ==================== SLIDE 1 ==================== -->
+                <section class="slide-item active" data-title="Sampul Soal & Modul">
+                    <div class="py-3">
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge text-bg-primary">Soal Praktikum</span>
+                            <span class="badge text-bg-dark">4 Tabel &amp; 4 Relasi Database</span>
+                            <span class="badge text-bg-success">Laravel 13</span>
+                        </div>
+                        <h1 class="display-6 fw-bold text-dark mb-2">Soal &amp; Alur Praktik Laravel 13: Sistem Manajemen Perpustakaan (4 Relasi Database)</h1>
+                        <p class="lead text-secondary mb-4">
+                            Studi kasus Full CRUD 4 tabel berelasi (<strong>Anggota</strong>, <strong>Kartu Anggota</strong>, <strong>Buku</strong>, dan <strong>Peminjaman</strong>) yang menerapkan 4 relasi Eloquent (<em>One-to-One</em>, <em>One-to-Many</em>, dan <em>Many-to-Many</em>) beserta upload file gambar dan manajemen stok otomatis.
+                        </p>
+
+                        <hr class="my-4">
+
+                        <h6 class="fw-bold text-uppercase text-secondary small mb-2">Kompetensi &amp; Target Praktikum</h6>
+                        <ul class="mb-4">
+                            <li>Memahami soal studi kasus dan merancang skema <strong>4 tabel database</strong> yang saling terintegrasi.</li>
+                            <li>Mengimplementasikan <strong>4 relasi Eloquent</strong> menggunakan PHP Attributes Laravel 13 (<code>#[Table]</code>, <code>#[Fillable]</code>): <code>hasOne</code>, <code>hasMany</code>, <code>belongsTo</code>, dan <code>belongsToMany</code>.</li>
+                            <li>Membangun <strong>Full CRUD</strong> dengan routing manual, validasi form, upload gambar (foto kartu &amp; cover buku), serta logika pemotongan/pengembalian stok buku otomatis.</li>
+                        </ul>
+
+                        <h6 class="fw-bold text-uppercase text-secondary small mb-3">Stack Teknologi</h6>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Laragon</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">PHP 8.3+</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">MySQL</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Laravel 13</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Blade + Bootstrap 5 CDN</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Tanpa Starter Kit / Auth</span>
+                            <span class="badge text-bg-light border text-dark px-3 py-2">Routing Manual</span>
+                        </div>
+
+                        <div class="alert alert-secondary mb-0" role="alert">
+                            <strong>Panduan Navigasi:</strong> Gunakan tombol <strong>Sebelumnya</strong> / <strong>Selanjutnya</strong> di bagian bawah, tombol panah <strong>Kiri (&larr;) / Kanan (&rarr;)</strong> pada keyboard, atau klik <strong>Daftar Slide</strong> di pojok kiri atas untuk melompat ke slide tertentu.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 2 ==================== -->
+                <section class="slide-item" data-title="Soal Praktikum & Spesifikasi">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Soal Praktikum &amp; Spesifikasi Kebutuhan Sistem</h2>
+
+                    <div class="alert alert-primary border-primary mb-3">
+                        <h6 class="fw-bold mb-1">Deskripsi Soal (Studi Kasus: PerpusKu)</h6>
+                        <p class="mb-0 small">
+                            Sebuah perpustakaan kampus membutuhkan aplikasi web berbasis <strong>Laravel 13</strong> untuk mengelola data anggota, pencetakan kartu anggota, katalog buku, dan sirkulasi peminjaman buku. Anda diminta merancang database dengan <strong>4 tabel utama</strong> yang membentuk <strong>4 relasi database</strong> serta membangun antarmuka Full CRUD menggunakan Bootstrap 5.
+                        </p>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">Instruksi &amp; Aturan Bisnis Wajib:</h6>
+                    <ol class="small mb-4">
+                        <li class="mb-2">
+                            <strong>Manajemen Anggota (<code>anggota</code>):</strong> Admin dapat melihat, menambah, mengubah, dan menghapus data anggota (NIM unik, nama lengkap, email). Pada halaman daftar anggota, tampilkan status kepemilikan kartu anggota serta tombol untuk melihat riwayat buku yang pernah dipinjam.
+                        </li>
+                        <li class="mb-2">
+                            <strong>Manajemen Kartu Anggota (<code>kartu_anggota</code> — Relasi 1-to-1):</strong> Setiap anggota hanya boleh memiliki <strong>maksimal 1 kartu anggota</strong>. Form tambah kartu hanya menampilkan anggota yang belum memiliki kartu, dilengkapi upload <strong>foto kartu anggota</strong> (maks. 2MB).
+                        </li>
+                        <li class="mb-2">
+                            <strong>Manajemen Katalog Buku (<code>buku</code>):</strong> Admin dapat mengelola data buku (kode buku unik, judul, penulis, stok, dan upload <strong>gambar cover buku</strong>). Saat data buku diubah atau dihapus, file cover lama di <code>storage</code> harus ikut terhapus.
+                        </li>
+                        <li class="mb-2">
+                            <strong>Sirkulasi Peminjaman (<code>peminjaman</code> — Relasi 1-to-N &amp; M-to-N):</strong> Mencatat transaksi peminjaman buku oleh anggota. Saat transaksi dibuat, status otomatis <code>Dipinjam</code> dan <strong>stok buku berkurang 1</strong> (ditolak jika stok 0). Saat status diubah menjadi <code>Dikembalikan</code> atau data peminjaman dihapus saat masih dipinjam, <strong>stok buku otomatis bertambah 1</strong>.
+                        </li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-2">Rubrik / Checklist Keberhasilan Praktikum</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered mb-0 small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="8%">No</th>
+                                    <th width="34%">Aspek Penilaian</th>
+                                    <th>Indikator Keberhasilan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Struktur Database &amp; Migration</td>
+                                    <td>4 tabel terbentuk di MySQL lengkap dengan Primary Key, Foreign Key, <code>unique()</code> pada 1-to-1, dan <code>cascadeOnDelete()</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>4 Relasi Model Eloquent</td>
+                                    <td>Method <code>hasOne</code>, <code>hasMany</code>, <code>belongsTo</code>, dan <code>belongsToMany</code> berfungsi tanpa N+1 query (menggunakan <code>with()</code>).</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Upload &amp; Hapus File Storage</td>
+                                    <td>Foto kartu anggota dan cover buku tampil via <code>storage:link</code> serta terhapus otomatis saat diganti/dihapus.</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Logika Bisnis Stok &amp; Validasi</td>
+                                    <td>Stok buku sinkron saat pinjam/kembali, dan pesan error validasi tampil rapi pada setiap form Blade.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 3 ==================== -->
+                <section class="slide-item" data-title="4 Relasi Database & Struktur Tabel">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Arsitektur 4 Relasi Database &amp; Skema 4 Tabel</h2>
+
+                    <!-- Ringkasan 4 Relasi -->
+                    <div class="row g-2 mb-4">
+                        <div class="col-md-6">
+                            <div class="card border-primary h-100">
+                                <div class="card-body p-2 px-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="fw-bold text-primary small">Relasi 1: One-to-One (1 : 1)</span>
+                                        <span class="badge text-bg-primary rel-badge">hasOne / belongsTo</span>
+                                    </div>
+                                    <p class="small text-secondary mb-0">
+                                        <code>anggota</code> &harr; <code>kartu_anggota</code>: Satu anggota hanya memiliki satu kartu anggota resmi (kolom <code>anggota_id</code> bersifat <code>UNIQUE</code>).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-success h-100">
+                                <div class="card-body p-2 px-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="fw-bold text-success small">Relasi 2: One-to-Many (1 : N)</span>
+                                        <span class="badge text-bg-success rel-badge">hasMany / belongsTo</span>
+                                    </div>
+                                    <p class="small text-secondary mb-0">
+                                        <code>anggota</code> &rarr; <code>peminjaman</code>: Satu anggota dapat melakukan banyak transaksi peminjaman buku dari waktu ke waktu.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-dark h-100">
+                                <div class="card-body p-2 px-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="fw-bold text-dark small">Relasi 3: One-to-Many (1 : N)</span>
+                                        <span class="badge text-bg-dark rel-badge">hasMany / belongsTo</span>
+                                    </div>
+                                    <p class="small text-secondary mb-0">
+                                        <code>buku</code> &rarr; <code>peminjaman</code>: Satu judul buku dapat muncul di banyak catatan transaksi peminjaman.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-info h-100">
+                                <div class="card-body p-2 px-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="fw-bold text-info-emphasis small">Relasi 4: Many-to-Many (M : N)</span>
+                                        <span class="badge text-bg-info rel-badge">belongsToMany</span>
+                                    </div>
+                                    <p class="small text-secondary mb-0">
+                                        <code>anggota</code> &harr; <code>buku</code> melalui <code>peminjaman</code>: Banyak anggota meminjam banyak buku dengan atribut pivot tanggal &amp; status.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rincian 4 Tabel -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">1. Tabel <code>anggota</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light">
+                                        <tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>nim</code></td><td>VARCHAR(20)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>nama</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>email</code></td><td>VARCHAR(255)</td><td>Unique, Wajib</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">2. Tabel <code>kartu_anggota</code> (Relasi 1:1)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light">
+                                        <tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>anggota_id</code></td><td>BIGINT</td><td>Unique FK &rarr; <code>anggota.id</code></td></tr>
+                                        <tr><td><code>nomor_kartu</code></td><td>VARCHAR(50)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>berlaku_hingga</code></td><td>DATE</td><td>Masa berlaku kartu</td></tr>
+                                        <tr><td><code>foto</code></td><td>VARCHAR(255)</td><td>Nullable (path foto)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">3. Tabel <code>buku</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light">
+                                        <tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>kode_buku</code></td><td>VARCHAR(30)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>judul</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>penulis</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>stok</code></td><td>INTEGER</td><td>Default: 1</td></tr>
+                                        <tr><td><code>cover</code></td><td>VARCHAR(255)</td><td>Nullable (path gambar)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">4. Tabel <code>peminjaman</code> (Transaksi &amp; Pivot)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light">
+                                        <tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>anggota_id</code></td><td>BIGINT</td><td>FK &rarr; <code>anggota.id</code></td></tr>
+                                        <tr><td><code>buku_id</code></td><td>BIGINT</td><td>FK &rarr; <code>buku.id</code></td></tr>
+                                        <tr><td><code>tanggal_pinjam</code></td><td>DATE</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>tanggal_kembali</code></td><td>DATE</td><td>Nullable</td></tr>
+                                        <tr><td><code>status</code></td><td>VARCHAR(20)</td><td><code>Dipinjam</code> / <code>Dikembalikan</code></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 4 ==================== -->
+                <section class="slide-item" data-title="Alur Kerja MVC & Struktur Proyek">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Alur Kerja MVC di Laravel 13 (4 Tabel Berelasi)</h2>
+                    <p class="mb-3">
+                        Arsitektur <strong>MVC (Model-View-Controller)</strong> memisahkan jalur masuk URL, pemrosesan aturan bisnis (seperti pengecekan stok buku &amp; relasi tabel), query Eloquent, dan tampilan antarmuka Blade.
+                    </p>
+
+                    <!-- Diagram Alur Horizontal -->
+                    <div class="row g-2 align-items-center text-center mb-4">
+                        <div class="col-12 col-md">
+                            <div class="card border-primary h-100">
+                                <div class="card-body p-2">
+                                    <div class="fw-bold text-primary small">1. Route</div>
+                                    <div class="text-secondary" style="font-size: 0.78rem;">Menerima URL dari browser &amp; meneruskan ke Controller.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-auto text-secondary fw-bold">
+                            <span class="d-none d-md-inline">&rarr;</span>
+                            <span class="d-inline d-md-none">&darr;</span>
+                        </div>
+                        <div class="col-12 col-md">
+                            <div class="card border-dark h-100">
+                                <div class="card-body p-2">
+                                    <div class="fw-bold text-dark small">2. Controller</div>
+                                    <div class="text-secondary" style="font-size: 0.78rem;">Validasi input, kelola stok &amp; file, lalu panggil Model.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-auto text-secondary fw-bold">
+                            <span class="d-none d-md-inline">&harr;</span>
+                            <span class="d-inline d-md-none">&updownarrow;</span>
+                        </div>
+                        <div class="col-12 col-md">
+                            <div class="card border-success h-100">
+                                <div class="card-body p-2">
+                                    <div class="fw-bold text-success small">3. Model &amp; 4 Tabel</div>
+                                    <div class="text-secondary" style="font-size: 0.78rem;">Eloquent memuat relasi 1:1, 1:N, dan M:N dari MySQL.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-auto text-secondary fw-bold">
+                            <span class="d-none d-md-inline">&rarr;</span>
+                            <span class="d-inline d-md-none">&darr;</span>
+                        </div>
+                        <div class="col-12 col-md">
+                            <div class="card border-info h-100">
+                                <div class="card-body p-2">
+                                    <div class="fw-bold text-info-emphasis small">4. View (Blade)</div>
+                                    <div class="text-secondary" style="font-size: 0.78rem;">Merender tabel, badge relasi, dan form Bootstrap 5.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border mb-4 small">
+                        <strong>Alur Pengerjaan Praktikum (Urutan Best Practice):</strong>
+                        <ol class="mb-0 mt-1">
+                            <li><strong>Persiapan &amp; Database:</strong> Instalasi Laravel 13, konfigurasi <code>.env</code>, dan aktivasi <code>storage:link</code>.</li>
+                            <li><strong>Database Layer:</strong> Membuat 4 Migration (<code>anggota</code> &rarr; <code>kartu_anggota</code> &rarr; <code>buku</code> &rarr; <code>peminjaman</code>) lalu <code>php artisan migrate</code>.</li>
+                            <li><strong>Model &amp; Relasi:</strong> Mendefinisikan atribut <code>#[Table]</code>, <code>#[Fillable]</code>, dan 4 relasi Eloquent pada keempat Model.</li>
+                            <li><strong>Routing &amp; Controller:</strong> Menulis route manual di <code>routes/web.php</code> dan membuat 4 Controller Full CRUD.</li>
+                            <li><strong>View Blade:</strong> Membuat Master Layout serta halaman CRUD untuk masing-masing modul dan menguji seluruh relasi.</li>
+                        </ol>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">Peta File yang Akan Dibuat</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered mb-0 small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="34%">Direktori</th>
+                                    <th>Daftar File</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>database/migrations/</code></td>
+                                    <td>4 file migration: <code>anggotas</code>, <code>kartu_anggotas</code>, <code>bukus</code>, <code>peminjamans</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>app/Models/</code></td>
+                                    <td><code>Anggota.php</code>, <code>KartuAnggota.php</code>, <code>Buku.php</code>, <code>Peminjaman.php</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>app/Http/Controllers/</code></td>
+                                    <td><code>AnggotaController.php</code>, <code>KartuAnggotaController.php</code>, <code>BukuController.php</code>, <code>PeminjamanController.php</code></td>
+                                </tr>
+                                <tr>
+                                    <td><code>resources/views/</code></td>
+                                    <td><code>layouts/app.blade.php</code> + folder <code>anggota/</code>, <code>kartu_anggota/</code>, <code>buku/</code>, <code>peminjaman/</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 5 ==================== -->
+                <section class="slide-item" data-title="Tahap 1: Instalasi Proyek Laravel 13">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 1 — Persiapan Lingkungan &amp; Instalasi Proyek Laravel 13</h2>
+                    <p class="mb-2">
+                        Pastikan <strong>Laragon</strong> menjalankan <strong>PHP 8.3+</strong> (mendukung PHP 8.3&ndash;8.5), <strong>MySQL</strong>, dan <strong>Composer</strong>.
+                    </p>
+
+                    <p class="mb-2 fw-semibold">1. Cek versi PHP &amp; buat proyek baru bernama <code>perpus-app</code>:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal Laragon</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php -v
+cd C:\laragon\www
+laravel new perpus-app</code></pre>
+                    </div>
+
+                    <p class="mb-2 fw-semibold">2. Pilihan pada prompt interaktif <code>laravel new</code>:</p>
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-bordered small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Pertanyaan Prompt</th>
+                                    <th>Pilihan</th>
+                                    <th>Alasan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Would you like to install a starter kit?</td>
+                                    <td><strong>None</strong></td>
+                                    <td>Fokus pada arsitektur MVC &amp; relasi database tanpa overhead auth/Vite.</td>
+                                </tr>
+                                <tr>
+                                    <td>Which testing framework do you prefer?</td>
+                                    <td><strong>Pest</strong> / <strong>PHPUnit</strong></td>
+                                    <td>Bebas pilih salah satu.</td>
+                                </tr>
+                                <tr>
+                                    <td>Which database will your application use?</td>
+                                    <td><strong>MySQL</strong></td>
+                                    <td>Sesuai database server bawaan Laragon.</td>
+                                </tr>
+                                <tr>
+                                    <td>Run default database migrations?</td>
+                                    <td><strong>No</strong></td>
+                                    <td>Konfigurasi nama database di <code>.env</code> terlebih dahulu.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="mb-2 fw-semibold">3. Masuk ke direktori proyek dan verifikasi versi Laravel 13:</p>
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>cd perpus-app
+php artisan --version</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 6 ==================== -->
+                <section class="slide-item" data-title="Tahap 2: Konfigurasi .env & Storage Link">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 2 — Konfigurasi Database <code>.env</code> &amp; Storage Link</h2>
+
+                    <p class="mb-2"><strong>1. Buat Database Baru:</strong> Klik <strong>Start All</strong> di Laragon, buka <strong>HeidiSQL</strong> atau <strong>phpMyAdmin</strong>, lalu buat database kosong bernama <code>perpus_app</code>.</p>
+
+                    <p class="mb-2"><strong>2. Atur koneksi database pada file <code>.env</code>:</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>.env</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=perpus_app
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+                    </div>
+
+                    <p class="mb-2"><strong>3. Hubungkan Storage Publik untuk Foto Kartu &amp; Cover Buku:</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan storage:link</code></pre>
+                    </div>
+                    <p class="text-secondary small mb-0">
+                        Perintah ini membuat <em>symbolic link</em> dari <code>public/storage</code> menuju <code>storage/app/public</code> sehingga file yang diunggah ke folder <code>kartu</code> dan <code>buku</code> dapat ditampilkan di browser.
+                    </p>
+                </section>
+
+                <!-- ==================== SLIDE 7 ==================== -->
+                <section class="slide-item" data-title="Tahap 3: Membuat 4 Model & Migration">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 3 — Membuat 4 Model &amp; Migration</h2>
+                    <p class="mb-3">
+                        Jalankan perintah <code>php artisan make:model NamaModel -m</code> secara berurutan. <strong>Urutan pembuatan sangat penting</strong> agar timestamp file migration tabel induk (<code>anggota</code> dan <code>buku</code>) lebih awal daripada tabel anak (<code>kartu_anggota</code> dan <code>peminjaman</code>) yang memiliki <em>Foreign Key</em>.
+                    </p>
+
+                    <div class="code-block mb-4">
+                        <div class="code-header">
+                            <span>Terminal (Jalankan Berurutan)</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan make:model Anggota -m
+php artisan make:model KartuAnggota -m
+php artisan make:model Buku -m
+php artisan make:model Peminjaman -m</code></pre>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">Ringkasan 8 File yang Terbentuk:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm mb-0 small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Urutan</th>
+                                    <th>Model</th>
+                                    <th>Migration</th>
+                                    <th>Peran dalam Relasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><code>app/Models/Anggota.php</code></td>
+                                    <td><code>..._create_anggotas_table.php</code></td>
+                                    <td>Induk untuk <code>kartu_anggota</code> (1:1) &amp; <code>peminjaman</code> (1:N)</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><code>app/Models/KartuAnggota.php</code></td>
+                                    <td><code>..._create_kartu_anggotas_table.php</code></td>
+                                    <td>Anak pada relasi One-to-One dengan <code>anggota</code></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><code>app/Models/Buku.php</code></td>
+                                    <td><code>..._create_bukus_table.php</code></td>
+                                    <td>Induk untuk <code>peminjaman</code> (1:N) &amp; pasangan M:N <code>anggota</code></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><code>app/Models/Peminjaman.php</code></td>
+                                    <td><code>..._create_peminjamans_table.php</code></td>
+                                    <td>Tabel transaksi sekaligus tabel penghubung (pivot) M:N</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 8 ==================== -->
+                <section class="slide-item" data-title="Tahap 4: Menulis 4 Schema Migration">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 4 — Menulis Schema Migration untuk 4 Tabel</h2>
+                    <p class="small text-secondary mb-3">
+                        Perhatikan penggunaan <code>-&gt;unique()</code> pada kolom <code>anggota_id</code> di tabel <code>kartu_anggota</code> untuk menjamin aturan <strong>One-to-One</strong> di level database.
+                    </p>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-m1" type="button" role="tab">1. anggota</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-m2" type="button" role="tab">2. kartu_anggota</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-m3" type="button" role="tab">3. buku</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-m4" type="button" role="tab">4. peminjaman</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content mb-3">
+                        <!-- Migration 1: anggota -->
+                        <div class="tab-pane fade show active" id="tab-m1" role="tabpanel">
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>database/migrations/xxxx_create_anggotas_table.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('anggota', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;string('nim', 20)-&gt;unique();
+            $table-&gt;string('nama');
+            $table-&gt;string('email')-&gt;unique();
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('anggota');
+    }
+};</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Migration 2: kartu_anggota -->
+                        <div class="tab-pane fade" id="tab-m2" role="tabpanel">
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>database/migrations/xxxx_create_kartu_anggotas_table.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('kartu_anggota', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;foreignId('anggota_id')
+                  -&gt;unique()
+                  -&gt;constrained('anggota')
+                  -&gt;cascadeOnDelete();
+            $table-&gt;string('nomor_kartu', 50)-&gt;unique();
+            $table-&gt;date('berlaku_hingga');
+            $table-&gt;string('foto')-&gt;nullable();
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('kartu_anggota');
+    }
+};</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Migration 3: buku -->
+                        <div class="tab-pane fade" id="tab-m3" role="tabpanel">
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>database/migrations/xxxx_create_bukus_table.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('buku', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;string('kode_buku', 30)-&gt;unique();
+            $table-&gt;string('judul');
+            $table-&gt;string('penulis');
+            $table-&gt;integer('stok')-&gt;default(1);
+            $table-&gt;string('cover')-&gt;nullable();
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('buku');
+    }
+};</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Migration 4: peminjaman -->
+                        <div class="tab-pane fade" id="tab-m4" role="tabpanel">
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>database/migrations/xxxx_create_peminjamans_table.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('peminjaman', function (Blueprint $table) {
+            $table-&gt;id();
+            $table-&gt;foreignId('anggota_id')
+                  -&gt;constrained('anggota')
+                  -&gt;cascadeOnDelete();
+            $table-&gt;foreignId('buku_id')
+                  -&gt;constrained('buku')
+                  -&gt;cascadeOnDelete();
+            $table-&gt;date('tanggal_pinjam');
+            $table-&gt;date('tanggal_kembali')-&gt;nullable();
+            $table-&gt;string('status', 20)-&gt;default('Dipinjam');
+            $table-&gt;timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('peminjaman');
+    }
+};</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="mb-2 fw-semibold">Eksekusi migrasi ke database MySQL:</p>
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan migrate</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 9 ==================== -->
+                <section class="slide-item" data-title="Tahap 5: 4 Model & 4 Relasi Eloquent">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 5 — Mendefinisikan 4 Model &amp; 4 Relasi Eloquent</h2>
+                    <p class="small text-secondary mb-3">
+                        Menggunakan <strong>PHP Attributes Laravel 13</strong> (<code>#[Table]</code> dan <code>#[Fillable]</code>) serta menulis method relasi <code>hasOne</code>, <code>hasMany</code>, <code>belongsTo</code>, dan <code>belongsToMany</code> pada keempat class Model.
+                    </p>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-mod1" type="button" role="tab">Anggota.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-mod2" type="button" role="tab">KartuAnggota.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-mod3" type="button" role="tab">Buku.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-mod4" type="button" role="tab">Peminjaman.php</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- Model Anggota -->
+                        <div class="tab-pane fade show active" id="tab-mod1" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>app/Models/Anggota.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+#[Table('anggota')]
+#[Fillable(['nim', 'nama', 'email'])]
+class Anggota extends Model
+{
+    // Relasi 1: One-to-One (1 Anggota memiliki 1 Kartu Anggota)
+    public function kartuAnggota(): HasOne
+    {
+        return $this-&gt;hasOne(KartuAnggota::class, 'anggota_id');
+    }
+
+    // Relasi 2: One-to-Many (1 Anggota memiliki banyak Peminjaman)
+    public function peminjamans(): HasMany
+    {
+        return $this-&gt;hasMany(Peminjaman::class, 'anggota_id');
+    }
+
+    // Relasi 4: Many-to-Many (Anggota meminjam banyak Buku lewat tabel peminjaman)
+    public function bukus(): BelongsToMany
+    {
+        return $this-&gt;belongsToMany(Buku::class, 'peminjaman', 'anggota_id', 'buku_id')
+            -&gt;withPivot(['id', 'tanggal_pinjam', 'tanggal_kembali', 'status'])
+            -&gt;withTimestamps();
+    }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Model KartuAnggota -->
+                        <div class="tab-pane fade" id="tab-mod2" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>app/Models/KartuAnggota.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[Table('kartu_anggota')]
+#[Fillable(['anggota_id', 'nomor_kartu', 'berlaku_hingga', 'foto'])]
+class KartuAnggota extends Model
+{
+    // Invers Relasi 1: One-to-One (Kartu dimiliki oleh 1 Anggota)
+    public function anggota(): BelongsTo
+    {
+        return $this-&gt;belongsTo(Anggota::class, 'anggota_id');
+    }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Model Buku -->
+                        <div class="tab-pane fade" id="tab-mod3" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>app/Models/Buku.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+#[Table('buku')]
+#[Fillable(['kode_buku', 'judul', 'penulis', 'stok', 'cover'])]
+class Buku extends Model
+{
+    // Relasi 3: One-to-Many (1 Buku memiliki banyak riwayat Peminjaman)
+    public function peminjamans(): HasMany
+    {
+        return $this-&gt;hasMany(Peminjaman::class, 'buku_id');
+    }
+
+    // Invers Relasi 4: Many-to-Many (Buku dipinjam oleh banyak Anggota)
+    public function anggotas(): BelongsToMany
+    {
+        return $this-&gt;belongsToMany(Anggota::class, 'peminjaman', 'buku_id', 'anggota_id')
+            -&gt;withPivot(['id', 'tanggal_pinjam', 'tanggal_kembali', 'status'])
+            -&gt;withTimestamps();
+    }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Model Peminjaman -->
+                        <div class="tab-pane fade" id="tab-mod4" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>app/Models/Peminjaman.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[Table('peminjaman')]
+#[Fillable(['anggota_id', 'buku_id', 'tanggal_pinjam', 'tanggal_kembali', 'status'])]
+class Peminjaman extends Model
+{
+    // Invers Relasi 2: Peminjaman dimiliki oleh 1 Anggota
+    public function anggota(): BelongsTo
+    {
+        return $this-&gt;belongsTo(Anggota::class, 'anggota_id');
+    }
+
+    // Invers Relasi 3: Peminjaman merujuk pada 1 Buku
+    public function buku(): BelongsTo
+    {
+        return $this-&gt;belongsTo(Buku::class, 'buku_id');
+    }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 10 ==================== -->
+                <section class="slide-item" data-title="Tahap 6: Routing Manual (routes/web.php)">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 6 — Routing Manual untuk 4 Modul (<code>routes/web.php</code>)</h2>
+                    <p class="small text-secondary mb-3">
+                        Seluruh rute ditulis secara eksplisit per method HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), termasuk route khusus <code>anggota.riwayat</code> untuk menampilkan hasil relasi <em>Many-to-Many</em>.
+                    </p>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>routes/web.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;?php
+
+use App\Http\Controllers\AnggotaController;
+use App\Http\Controllers\BukuController;
+use App\Http\Controllers\KartuAnggotaController;
+use App\Http\Controllers\PeminjamanController;
+use Illuminate\Support\Facades\Route;
+
+// Redirect halaman utama ke sirkulasi peminjaman
+Route::get('/', function () {
+    return redirect()-&gt;route('peminjaman.index');
+});
+
+// 1. Routing Manual CRUD Anggota + Riwayat Many-to-Many
+Route::get('/anggota', [AnggotaController::class, 'index'])-&gt;name('anggota.index');
+Route::get('/anggota/create', [AnggotaController::class, 'create'])-&gt;name('anggota.create');
+Route::post('/anggota', [AnggotaController::class, 'store'])-&gt;name('anggota.store');
+Route::get('/anggota/{anggota}/edit', [AnggotaController::class, 'edit'])-&gt;name('anggota.edit');
+Route::put('/anggota/{anggota}', [AnggotaController::class, 'update'])-&gt;name('anggota.update');
+Route::delete('/anggota/{anggota}', [AnggotaController::class, 'destroy'])-&gt;name('anggota.destroy');
+Route::get('/anggota/{anggota}/riwayat', [AnggotaController::class, 'riwayat'])-&gt;name('anggota.riwayat');
+
+// 2. Routing Manual CRUD Kartu Anggota (Relasi 1-to-1)
+Route::get('/kartu-anggota', [KartuAnggotaController::class, 'index'])-&gt;name('kartu-anggota.index');
+Route::get('/kartu-anggota/create', [KartuAnggotaController::class, 'create'])-&gt;name('kartu-anggota.create');
+Route::post('/kartu-anggota', [KartuAnggotaController::class, 'store'])-&gt;name('kartu-anggota.store');
+Route::get('/kartu-anggota/{kartuAnggota}/edit', [KartuAnggotaController::class, 'edit'])-&gt;name('kartu-anggota.edit');
+Route::put('/kartu-anggota/{kartuAnggota}', [KartuAnggotaController::class, 'update'])-&gt;name('kartu-anggota.update');
+Route::delete('/kartu-anggota/{kartuAnggota}', [KartuAnggotaController::class, 'destroy'])-&gt;name('kartu-anggota.destroy');
+
+// 3. Routing Manual CRUD Buku
+Route::get('/buku', [BukuController::class, 'index'])-&gt;name('buku.index');
+Route::get('/buku/create', [BukuController::class, 'create'])-&gt;name('buku.create');
+Route::post('/buku', [BukuController::class, 'store'])-&gt;name('buku.store');
+Route::get('/buku/{buku}/edit', [BukuController::class, 'edit'])-&gt;name('buku.edit');
+Route::put('/buku/{buku}', [BukuController::class, 'update'])-&gt;name('buku.update');
+Route::delete('/buku/{buku}', [BukuController::class, 'destroy'])-&gt;name('buku.destroy');
+
+// 4. Routing Manual CRUD Peminjaman (Relasi 1-to-N &amp; Pivot M-to-N)
+Route::get('/peminjaman', [PeminjamanController::class, 'index'])-&gt;name('peminjaman.index');
+Route::get('/peminjaman/create', [PeminjamanController::class, 'create'])-&gt;name('peminjaman.create');
+Route::post('/peminjaman', [PeminjamanController::class, 'store'])-&gt;name('peminjaman.store');
+Route::get('/peminjaman/{peminjaman}/edit', [PeminjamanController::class, 'edit'])-&gt;name('peminjaman.edit');
+Route::put('/peminjaman/{peminjaman}', [PeminjamanController::class, 'update'])-&gt;name('peminjaman.update');
+Route::delete('/peminjaman/{peminjaman}', [PeminjamanController::class, 'destroy'])-&gt;name('peminjaman.destroy');</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 11 ==================== -->
+                <section class="slide-item" data-title="Tahap 7: AnggotaController (CRUD & M:N)">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 7 — Controller Anggota &amp; Riwayat Many-to-Many (<code>AnggotaController.php</code>)</h2>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal — Buat 4 Controller Sekaligus</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan make:controller AnggotaController
+php artisan make:controller KartuAnggotaController
+php artisan make:controller BukuController
+php artisan make:controller PeminjamanController</code></pre>
+                    </div>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>app/Http/Controllers/AnggotaController.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Anggota;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class AnggotaController extends Controller
+{
+    public function index()
+    {
+        $anggotas = Anggota::with('kartuAnggota')
+            -&gt;withCount('peminjamans')
+            -&gt;latest()
+            -&gt;get();
+
+        return view('anggota.index', compact('anggotas'));
+    }
+
+    public function create()
+    {
+        return view('anggota.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request-&gt;validate([
+            'nim'   =&gt; 'required|string|max:20|unique:anggota,nim',
+            'nama'  =&gt; 'required|string|max:255',
+            'email' =&gt; 'required|email|max:255|unique:anggota,email',
+        ]);
+
+        Anggota::create($validated);
+
+        return redirect()
+            -&gt;route('anggota.index')
+            -&gt;with('success', 'Data anggota berhasil ditambahkan.');
+    }
+
+    public function edit(Anggota $anggota)
+    {
+        return view('anggota.edit', compact('anggota'));
+    }
+
+    public function update(Request $request, Anggota $anggota)
+    {
+        $validated = $request-&gt;validate([
+            'nim'   =&gt; 'required|string|max:20|unique:anggota,nim,' . $anggota-&gt;id,
+            'nama'  =&gt; 'required|string|max:255',
+            'email' =&gt; 'required|email|max:255|unique:anggota,email,' . $anggota-&gt;id,
+        ]);
+
+        $anggota-&gt;update($validated);
+
+        return redirect()
+            -&gt;route('anggota.index')
+            -&gt;with('success', 'Data anggota berhasil diperbarui.');
+    }
+
+    public function destroy(Anggota $anggota)
+    {
+        // Hapus file foto kartu anggota jika ada
+        if ($anggota-&gt;kartuAnggota &amp;&amp; $anggota-&gt;kartuAnggota-&gt;foto) {
+            Storage::disk('public')-&gt;delete($anggota-&gt;kartuAnggota-&gt;foto);
+        }
+
+        // Kembalikan stok buku yang statusnya masih Dipinjam
+        foreach ($anggota-&gt;peminjamans as $pinjam) {
+            if ($pinjam-&gt;status === 'Dipinjam' &amp;&amp; $pinjam-&gt;buku) {
+                $pinjam-&gt;buku-&gt;increment('stok');
+            }
+        }
+
+        $anggota-&gt;delete();
+
+        return redirect()
+            -&gt;route('anggota.index')
+            -&gt;with('success', 'Data anggota berhasil dihapus.');
+    }
+
+    // Menampilkan daftar buku yang dipinjam anggota via relasi Many-to-Many
+    public function riwayat(Anggota $anggota)
+    {
+        $anggota-&gt;load(['kartuAnggota', 'bukus']);
+
+        return view('anggota.riwayat', compact('anggota'));
+    }
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 12 ==================== -->
+                <section class="slide-item" data-title="Tahap 8: KartuAnggotaController (1:1)">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 8 — Controller Kartu Anggota — Relasi 1-to-1 (<code>KartuAnggotaController.php</code>)</h2>
+                    <p class="small text-secondary mb-3">
+                        Pada method <code>create()</code>, query <code>Anggota::doesntHave('kartuAnggota')</code> memastikan hanya anggota yang belum memiliki kartu yang muncul di dropdown pilihan.
+                    </p>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>app/Http/Controllers/KartuAnggotaController.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Anggota;
+use App\Models\KartuAnggota;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class KartuAnggotaController extends Controller
+{
+    public function index()
+    {
+        $kartus = KartuAnggota::with('anggota')-&gt;latest()-&gt;get();
+
+        return view('kartu_anggota.index', compact('kartus'));
+    }
+
+    public function create()
+    {
+        // Hanya ambil anggota yang belum punya kartu (menjaga relasi 1-to-1)
+        $anggotas = Anggota::doesntHave('kartuAnggota')-&gt;orderBy('nama')-&gt;get();
+
+        return view('kartu_anggota.create', compact('anggotas'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request-&gt;validate([
+            'anggota_id'     =&gt; 'required|exists:anggota,id|unique:kartu_anggota,anggota_id',
+            'nomor_kartu'    =&gt; 'required|string|max:50|unique:kartu_anggota,nomor_kartu',
+            'berlaku_hingga' =&gt; 'required|date',
+            'foto'           =&gt; 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        if ($request-&gt;hasFile('foto')) {
+            $validated['foto'] = $request-&gt;file('foto')-&gt;store('kartu', 'public');
+        }
+
+        KartuAnggota::create($validated);
+
+        return redirect()
+            -&gt;route('kartu-anggota.index')
+            -&gt;with('success', 'Kartu anggota berhasil diterbitkan.');
+    }
+
+    public function edit(KartuAnggota $kartuAnggota)
+    {
+        return view('kartu_anggota.edit', compact('kartuAnggota'));
+    }
+
+    public function update(Request $request, KartuAnggota $kartuAnggota)
+    {
+        $validated = $request-&gt;validate([
+            'nomor_kartu'    =&gt; 'required|string|max:50|unique:kartu_anggota,nomor_kartu,' . $kartuAnggota-&gt;id,
+            'berlaku_hingga' =&gt; 'required|date',
+            'foto'           =&gt; 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        if ($request-&gt;hasFile('foto')) {
+            if ($kartuAnggota-&gt;foto) {
+                Storage::disk('public')-&gt;delete($kartuAnggota-&gt;foto);
+            }
+            $validated['foto'] = $request-&gt;file('foto')-&gt;store('kartu', 'public');
+        }
+
+        $kartuAnggota-&gt;update($validated);
+
+        return redirect()
+            -&gt;route('kartu-anggota.index')
+            -&gt;with('success', 'Kartu anggota berhasil diperbarui.');
+    }
+
+    public function destroy(KartuAnggota $kartuAnggota)
+    {
+        if ($kartuAnggota-&gt;foto) {
+            Storage::disk('public')-&gt;delete($kartuAnggota-&gt;foto);
+        }
+
+        $kartuAnggota-&gt;delete();
+
+        return redirect()
+            -&gt;route('kartu-anggota.index')
+            -&gt;with('success', 'Kartu anggota berhasil dihapus.');
+    }
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 13 ==================== -->
+                <section class="slide-item" data-title="Tahap 9: BukuController (CRUD & Cover)">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 9 — Controller Buku &amp; Upload Cover (<code>BukuController.php</code>)</h2>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>app/Http/Controllers/BukuController.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Buku;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class BukuController extends Controller
+{
+    public function index()
+    {
+        $bukus = Buku::withCount('peminjamans')-&gt;latest()-&gt;get();
+
+        return view('buku.index', compact('bukus'));
+    }
+
+    public function create()
+    {
+        return view('buku.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request-&gt;validate([
+            'kode_buku' =&gt; 'required|string|max:30|unique:buku,kode_buku',
+            'judul'     =&gt; 'required|string|max:255',
+            'penulis'   =&gt; 'required|string|max:255',
+            'stok'      =&gt; 'required|integer|min:0',
+            'cover'     =&gt; 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        if ($request-&gt;hasFile('cover')) {
+            $validated['cover'] = $request-&gt;file('cover')-&gt;store('buku', 'public');
+        }
+
+        Buku::create($validated);
+
+        return redirect()
+            -&gt;route('buku.index')
+            -&gt;with('success', 'Data buku berhasil ditambahkan.');
+    }
+
+    public function edit(Buku $buku)
+    {
+        return view('buku.edit', compact('buku'));
+    }
+
+    public function update(Request $request, Buku $buku)
+    {
+        $validated = $request-&gt;validate([
+            'kode_buku' =&gt; 'required|string|max:30|unique:buku,kode_buku,' . $buku-&gt;id,
+            'judul'     =&gt; 'required|string|max:255',
+            'penulis'   =&gt; 'required|string|max:255',
+            'stok'      =&gt; 'required|integer|min:0',
+            'cover'     =&gt; 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        if ($request-&gt;hasFile('cover')) {
+            if ($buku-&gt;cover) {
+                Storage::disk('public')-&gt;delete($buku-&gt;cover);
+            }
+            $validated['cover'] = $request-&gt;file('cover')-&gt;store('buku', 'public');
+        }
+
+        $buku-&gt;update($validated);
+
+        return redirect()
+            -&gt;route('buku.index')
+            -&gt;with('success', 'Data buku berhasil diperbarui.');
+    }
+
+    public function destroy(Buku $buku)
+    {
+        if ($buku-&gt;cover) {
+            Storage::disk('public')-&gt;delete($buku-&gt;cover);
+        }
+
+        $buku-&gt;delete();
+
+        return redirect()
+            -&gt;route('buku.index')
+            -&gt;with('success', 'Data buku berhasil dihapus.');
+    }
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 14 ==================== -->
+                <section class="slide-item" data-title="Tahap 10: PeminjamanController (1:N & Stok)">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 10 — Controller Peminjaman &amp; Logika Stok (<code>PeminjamanController.php</code>)</h2>
+                    <p class="small text-secondary mb-3">
+                        Controller ini menghubungkan <code>Anggota</code> dan <code>Buku</code> (Relasi 1-to-N &amp; Pivot M-to-N) sekaligus menjaga sinkronisasi kolom <code>stok</code> pada tabel <code>buku</code>.
+                    </p>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>app/Http/Controllers/PeminjamanController.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Anggota;
+use App\Models\Buku;
+use App\Models\Peminjaman;
+use Illuminate\Http\Request;
+
+class PeminjamanController extends Controller
+{
+    public function index()
+    {
+        $peminjamans = Peminjaman::with(['anggota', 'buku'])-&gt;latest()-&gt;get();
+
+        return view('peminjaman.index', compact('peminjamans'));
+    }
+
+    public function create()
+    {
+        $anggotas = Anggota::orderBy('nama')-&gt;get();
+        $bukus    = Buku::where('stok', '&gt;', 0)-&gt;orderBy('judul')-&gt;get();
+
+        return view('peminjaman.create', compact('anggotas', 'bukus'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request-&gt;validate([
+            'anggota_id'      =&gt; 'required|exists:anggota,id',
+            'buku_id'         =&gt; 'required|exists:buku,id',
+            'tanggal_pinjam'  =&gt; 'required|date',
+            'tanggal_kembali' =&gt; 'nullable|date|after_or_equal:tanggal_pinjam',
+        ]);
+
+        $buku = Buku::findOrFail($validated['buku_id']);
+        if ($buku-&gt;stok &lt; 1) {
+            return back()
+                -&gt;withInput()
+                -&gt;withErrors(['buku_id' =&gt; 'Stok buku sudah habis, tidak dapat dipinjam.']);
+        }
+
+        $validated['status'] = 'Dipinjam';
+
+        Peminjaman::create($validated);
+        $buku-&gt;decrement('stok');
+
+        return redirect()
+            -&gt;route('peminjaman.index')
+            -&gt;with('success', 'Transaksi peminjaman berhasil dicatat &amp; stok buku berkurang 1.');
+    }
+
+    public function edit(Peminjaman $peminjaman)
+    {
+        $peminjaman-&gt;load(['anggota', 'buku']);
+
+        return view('peminjaman.edit', compact('peminjaman'));
+    }
+
+    public function update(Request $request, Peminjaman $peminjaman)
+    {
+        $validated = $request-&gt;validate([
+            'tanggal_kembali' =&gt; 'nullable|date|after_or_equal:' . $peminjaman-&gt;tanggal_pinjam,
+            'status'          =&gt; 'required|in:Dipinjam,Dikembalikan',
+        ]);
+
+        // Sinkronisasi stok saat status berubah
+        if ($peminjaman-&gt;status === 'Dipinjam' &amp;&amp; $validated['status'] === 'Dikembalikan') {
+            $peminjaman-&gt;buku-&gt;increment('stok');
+        } elseif ($peminjaman-&gt;status === 'Dikembalikan' &amp;&amp; $validated['status'] === 'Dipinjam') {
+            if ($peminjaman-&gt;buku-&gt;stok &lt; 1) {
+                return back()-&gt;withErrors(['status' =&gt; 'Stok buku habis, tidak dapat mengubah status ke Dipinjam.']);
+            }
+            $peminjaman-&gt;buku-&gt;decrement('stok');
+        }
+
+        $peminjaman-&gt;update($validated);
+
+        return redirect()
+            -&gt;route('peminjaman.index')
+            -&gt;with('success', 'Status peminjaman berhasil diperbarui.');
+    }
+
+    public function destroy(Peminjaman $peminjaman)
+    {
+        if ($peminjaman-&gt;status === 'Dipinjam' &amp;&amp; $peminjaman-&gt;buku) {
+            $peminjaman-&gt;buku-&gt;increment('stok');
+        }
+
+        $peminjaman-&gt;delete();
+
+        return redirect()
+            -&gt;route('peminjaman.index')
+            -&gt;with('success', 'Data peminjaman berhasil dihapus.');
+    }
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 15 ==================== -->
+                <section class="slide-item" data-title="Tahap 11: Master Layout Blade">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 11 — Membuat Master Layout (<code>resources/views/layouts/app.blade.php</code>)</h2>
+                    <p class="small text-secondary mb-3">
+                        Master Layout memuat Bootstrap 5.3 CDN, navigasi ke keempat modul utama (<strong>Peminjaman</strong>, <strong>Anggota</strong>, <strong>Kartu Anggota</strong>, <strong>Buku</strong>), alert pesan sukses (<code>session('success')</code>), serta slot <code>@yield('content')</code>.
+                    </p>
+
+                    <div class="code-block mb-0">
+                        <div class="code-header">
+                            <span>resources/views/layouts/app.blade.php</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;@yield('title', 'PerpusKu — Sistem Perpustakaan')&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+<body class="bg-light">
+
+&lt;nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4"&gt;
+    &lt;div class="container"&gt;
+        &lt;a class="navbar-brand fw-semibold" href="{{ route('peminjaman.index') }}"&gt;PerpusKu&lt;/a&gt;
+        &lt;button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"&gt;
+            &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;div class="collapse navbar-collapse" id="navbarNav"&gt;
+            &lt;ul class="navbar-nav ms-auto"&gt;
+                &lt;li class="nav-item"&gt;
+                    &lt;a class="nav-link {{ request()-&gt;routeIs('peminjaman.*') ? 'active' : '' }}" href="{{ route('peminjaman.index') }}"&gt;Peminjaman&lt;/a&gt;
+                &lt;/li&gt;
+                &lt;li class="nav-item"&gt;
+                    &lt;a class="nav-link {{ request()-&gt;routeIs('anggota.*') ? 'active' : '' }}" href="{{ route('anggota.index') }}"&gt;Anggota&lt;/a&gt;
+                &lt;/li&gt;
+                &lt;li class="nav-item"&gt;
+                    &lt;a class="nav-link {{ request()-&gt;routeIs('kartu-anggota.*') ? 'active' : '' }}" href="{{ route('kartu-anggota.index') }}"&gt;Kartu Anggota&lt;/a&gt;
+                &lt;/li&gt;
+                &lt;li class="nav-item"&gt;
+                    &lt;a class="nav-link {{ request()-&gt;routeIs('buku.*') ? 'active' : '' }}" href="{{ route('buku.index') }}"&gt;Buku&lt;/a&gt;
+                &lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;div class="container pb-5"&gt;
+    @if (session('success'))
+        &lt;div class="alert alert-success alert-dismissible fade show" role="alert"&gt;
+            {{ session('success') }}
+            &lt;button type="button" class="btn-close" data-bs-dismiss="alert"&gt;&lt;/button&gt;
+        &lt;/div&gt;
+    @endif
+
+    @yield('content')
+&lt;/div&gt;
+
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 16 ==================== -->
+                <section class="slide-item" data-title="Tahap 12: View CRUD Anggota & Riwayat">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 12 — View CRUD Anggota &amp; Riwayat Buku (<code>resources/views/anggota/</code>)</h2>
+                    <p class="small text-secondary mb-3">
+                        Buat folder <code>resources/views/anggota/</code> berisi 4 file: <code>index.blade.php</code>, <code>create.blade.php</code>, <code>edit.blade.php</code>, dan <code>riwayat.blade.php</code> (menampilkan relasi 1:1 Kartu Anggota serta relasi M:N daftar buku yang dipinjam).
+                    </p>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-va-index" type="button" role="tab">index.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-va-create" type="button" role="tab">create.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-va-edit" type="button" role="tab">edit.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-va-riwayat" type="button" role="tab">riwayat.blade.php (M:N)</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- anggota/index.blade.php -->
+                        <div class="tab-pane fade show active" id="tab-va-index" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/anggota/index.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Daftar Anggota')
+
+@section('content')
+&lt;div class="d-flex justify-content-between align-items-center mb-3"&gt;
+    &lt;h3 class="mb-0"&gt;Daftar Anggota&lt;/h3&gt;
+    &lt;a href="{{ route('anggota.create') }}" class="btn btn-primary"&gt;+ Tambah Anggota&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="table-responsive"&gt;
+        &lt;table class="table table-bordered table-hover align-middle mb-0"&gt;
+            &lt;thead class="table-light"&gt;
+                &lt;tr&gt;
+                    &lt;th width="5%"&gt;No&lt;/th&gt;
+                    &lt;th&gt;NIM&lt;/th&gt;
+                    &lt;th&gt;Nama Lengkap&lt;/th&gt;
+                    &lt;th&gt;Email&lt;/th&gt;
+                    &lt;th&gt;Kartu Anggota (1:1)&lt;/th&gt;
+                    &lt;th width="12%"&gt;Pinjaman&lt;/th&gt;
+                    &lt;th width="22%"&gt;Aksi&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @forelse ($anggotas as $anggota)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                        &lt;td&gt;&lt;code&gt;{{ $anggota-&gt;nim }}&lt;/code&gt;&lt;/td&gt;
+                        &lt;td class="fw-semibold"&gt;{{ $anggota-&gt;nama }}&lt;/td&gt;
+                        &lt;td&gt;{{ $anggota-&gt;email }}&lt;/td&gt;
+                        &lt;td&gt;
+                            @if ($anggota-&gt;kartuAnggota)
+                                &lt;span class="badge text-bg-success"&gt;{{ $anggota-&gt;kartuAnggota-&gt;nomor_kartu }}&lt;/span&gt;
+                            @else
+                                &lt;span class="badge text-bg-secondary"&gt;Belum Punya Kartu&lt;/span&gt;
+                            @endif
+                        &lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;span class="badge text-bg-info"&gt;{{ $anggota-&gt;peminjamans_count }} Buku&lt;/span&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;a href="{{ route('anggota.riwayat', $anggota) }}" class="btn btn-sm btn-info text-white"&gt;Riwayat&lt;/a&gt;
+                            &lt;a href="{{ route('anggota.edit', $anggota) }}" class="btn btn-sm btn-warning"&gt;Edit&lt;/a&gt;
+                            &lt;form action="{{ route('anggota.destroy', $anggota) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Hapus anggota ini beserta kartu dan riwayat pinjamannya?')"&gt;
+                                @csrf
+                                @method('DELETE')
+                                &lt;button type="submit" class="btn btn-sm btn-danger"&gt;Hapus&lt;/button&gt;
+                            &lt;/form&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                @empty
+                    &lt;tr&gt;
+                        &lt;td colspan="7" class="text-center text-muted py-4"&gt;Belum ada data anggota.&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforelse
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- anggota/create.blade.php -->
+                        <div class="tab-pane fade" id="tab-va-create" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/anggota/create.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Tambah Anggota')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Tambah Anggota Baru&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('anggota.store') }}" method="POST"&gt;
+            @csrf
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;NIM&lt;/label&gt;
+                &lt;input type="text" name="nim" value="{{ old('nim') }}"
+                       class="form-control @error('nim') is-invalid @enderror" required&gt;
+                @error('nim')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Nama Lengkap&lt;/label&gt;
+                &lt;input type="text" name="nama" value="{{ old('nama') }}"
+                       class="form-control @error('nama') is-invalid @enderror" required&gt;
+                @error('nama')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Email&lt;/label&gt;
+                &lt;input type="email" name="email" value="{{ old('email') }}"
+                       class="form-control @error('email') is-invalid @enderror" required&gt;
+                @error('email')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan&lt;/button&gt;
+                &lt;a href="{{ route('anggota.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- anggota/edit.blade.php -->
+                        <div class="tab-pane fade" id="tab-va-edit" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/anggota/edit.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Edit Anggota')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Edit Data Anggota&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('anggota.update', $anggota) }}" method="POST"&gt;
+            @csrf
+            @method('PUT')
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;NIM&lt;/label&gt;
+                &lt;input type="text" name="nim" value="{{ old('nim', $anggota-&gt;nim) }}"
+                       class="form-control @error('nim') is-invalid @enderror" required&gt;
+                @error('nim')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Nama Lengkap&lt;/label&gt;
+                &lt;input type="text" name="nama" value="{{ old('nama', $anggota-&gt;nama) }}"
+                       class="form-control @error('nama') is-invalid @enderror" required&gt;
+                @error('nama')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Email&lt;/label&gt;
+                &lt;input type="email" name="email" value="{{ old('email', $anggota-&gt;email) }}"
+                       class="form-control @error('email') is-invalid @enderror" required&gt;
+                @error('email')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan Perubahan&lt;/button&gt;
+                &lt;a href="{{ route('anggota.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- anggota/riwayat.blade.php -->
+                        <div class="tab-pane fade" id="tab-va-riwayat" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/anggota/riwayat.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Riwayat Peminjaman Anggota')
+
+@section('content')
+&lt;div class="d-flex justify-content-between align-items-center mb-3"&gt;
+    &lt;div&gt;
+        &lt;h3 class="mb-0"&gt;Riwayat Peminjaman: {{ $anggota-&gt;nama }}&lt;/h3&gt;
+        &lt;small class="text-muted"&gt;
+            NIM: {{ $anggota-&gt;nim }} |
+            Kartu (1:1): {{ $anggota-&gt;kartuAnggota-&gt;nomor_kartu ?? 'Belum diterbitkan' }}
+        &lt;/small&gt;
+    &lt;/div&gt;
+    &lt;a href="{{ route('anggota.index') }}" class="btn btn-secondary"&gt;&larr; Kembali&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Daftar Buku yang Dipinjam (Relasi Many-to-Many)&lt;/div&gt;
+    &lt;div class="table-responsive"&gt;
+        &lt;table class="table table-bordered table-hover align-middle mb-0"&gt;
+            &lt;thead class="table-light"&gt;
+                &lt;tr&gt;
+                    &lt;th width="5%"&gt;No&lt;/th&gt;
+                    &lt;th&gt;Kode Buku&lt;/th&gt;
+                    &lt;th&gt;Judul Buku&lt;/th&gt;
+                    &lt;th&gt;Tanggal Pinjam&lt;/th&gt;
+                    &lt;th&gt;Tanggal Kembali&lt;/th&gt;
+                    &lt;th&gt;Status&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @forelse ($anggota-&gt;bukus as $buku)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                        &lt;td&gt;&lt;code&gt;{{ $buku-&gt;kode_buku }}&lt;/code&gt;&lt;/td&gt;
+                        &lt;td class="fw-semibold"&gt;{{ $buku-&gt;judul }}&lt;/td&gt;
+                        &lt;td&gt;{{ $buku-&gt;pivot-&gt;tanggal_pinjam }}&lt;/td&gt;
+                        &lt;td&gt;{{ $buku-&gt;pivot-&gt;tanggal_kembali ?? '-' }}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;span class="badge {{ $buku-&gt;pivot-&gt;status === 'Dipinjam' ? 'text-bg-warning' : 'text-bg-success' }}"&gt;
+                                {{ $buku-&gt;pivot-&gt;status }}
+                            &lt;/span&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                @empty
+                    &lt;tr&gt;
+                        &lt;td colspan="6" class="text-center text-muted py-4"&gt;Anggota ini belum pernah meminjam buku.&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforelse
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 17 ==================== -->
+                <section class="slide-item" data-title="Tahap 13: View Kartu Anggota (1:1)">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 13 — View CRUD Kartu Anggota — Relasi 1-to-1 (<code>resources/views/kartu_anggota/</code>)</h2>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-vk1-index" type="button" role="tab">index.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vk1-create" type="button" role="tab">create.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vk1-edit" type="button" role="tab">edit.blade.php</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- kartu_anggota/index.blade.php -->
+                        <div class="tab-pane fade show active" id="tab-vk1-index" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/kartu_anggota/index.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Daftar Kartu Anggota')
+
+@section('content')
+&lt;div class="d-flex justify-content-between align-items-center mb-3"&gt;
+    &lt;h3 class="mb-0"&gt;Daftar Kartu Anggota (Relasi 1-to-1)&lt;/h3&gt;
+    &lt;a href="{{ route('kartu-anggota.create') }}" class="btn btn-primary"&gt;+ Terbitkan Kartu&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="table-responsive"&gt;
+        &lt;table class="table table-bordered table-hover align-middle mb-0"&gt;
+            &lt;thead class="table-light"&gt;
+                &lt;tr&gt;
+                    &lt;th width="5%"&gt;No&lt;/th&gt;
+                    &lt;th width="10%"&gt;Foto&lt;/th&gt;
+                    &lt;th&gt;Nomor Kartu&lt;/th&gt;
+                    &lt;th&gt;Pemilik (Anggota)&lt;/th&gt;
+                    &lt;th&gt;Berlaku Hingga&lt;/th&gt;
+                    &lt;th width="16%"&gt;Aksi&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @forelse ($kartus as $kartu)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                        &lt;td class="text-center"&gt;
+                            @if ($kartu-&gt;foto)
+                                &lt;img src="{{ asset('storage/' . $kartu-&gt;foto) }}" alt="Foto"
+                                     width="56" height="56" class="rounded object-fit-cover border"&gt;
+                            @else
+                                &lt;span class="text-muted small"&gt;Tanpa foto&lt;/span&gt;
+                            @endif
+                        &lt;/td&gt;
+                        &lt;td class="fw-semibold"&gt;&lt;code&gt;{{ $kartu-&gt;nomor_kartu }}&lt;/code&gt;&lt;/td&gt;
+                        &lt;td&gt;{{ $kartu-&gt;anggota-&gt;nama }} ({{ $kartu-&gt;anggota-&gt;nim }})&lt;/td&gt;
+                        &lt;td&gt;{{ $kartu-&gt;berlaku_hingga }}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;a href="{{ route('kartu-anggota.edit', $kartu) }}" class="btn btn-sm btn-warning"&gt;Edit&lt;/a&gt;
+                            &lt;form action="{{ route('kartu-anggota.destroy', $kartu) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Hapus kartu anggota ini?')"&gt;
+                                @csrf
+                                @method('DELETE')
+                                &lt;button type="submit" class="btn btn-sm btn-danger"&gt;Hapus&lt;/button&gt;
+                            &lt;/form&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                @empty
+                    &lt;tr&gt;
+                        &lt;td colspan="6" class="text-center text-muted py-4"&gt;Belum ada kartu anggota yang diterbitkan.&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforelse
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- kartu_anggota/create.blade.php -->
+                        <div class="tab-pane fade" id="tab-vk1-create" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/kartu_anggota/create.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Terbitkan Kartu Anggota')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Terbitkan Kartu Anggota Baru&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('kartu-anggota.store') }}" method="POST" enctype="multipart/form-data"&gt;
+            @csrf
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Pilih Anggota (Yang Belum Memiliki Kartu)&lt;/label&gt;
+                &lt;select name="anggota_id" class="form-select @error('anggota_id') is-invalid @enderror" required&gt;
+                    &lt;option value=""&gt;-- Pilih Anggota --&lt;/option&gt;
+                    @foreach ($anggotas as $anggota)
+                        &lt;option value="{{ $anggota-&gt;id }}" {{ old('anggota_id') == $anggota-&gt;id ? 'selected' : '' }}&gt;
+                            {{ $anggota-&gt;nim }} - {{ $anggota-&gt;nama }}
+                        &lt;/option&gt;
+                    @endforeach
+                &lt;/select&gt;
+                @error('anggota_id')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Nomor Kartu&lt;/label&gt;
+                    &lt;input type="text" name="nomor_kartu" value="{{ old('nomor_kartu') }}" placeholder="Contoh: KRT-2026-001"
+                           class="form-control @error('nomor_kartu') is-invalid @enderror" required&gt;
+                    @error('nomor_kartu')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Berlaku Hingga&lt;/label&gt;
+                    &lt;input type="date" name="berlaku_hingga" value="{{ old('berlaku_hingga') }}"
+                           class="form-control @error('berlaku_hingga') is-invalid @enderror" required&gt;
+                    @error('berlaku_hingga')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Foto Pemilik Kartu (Opsional, maks. 2MB)&lt;/label&gt;
+                &lt;input type="file" name="foto" accept="image/*"
+                       class="form-control @error('foto') is-invalid @enderror"&gt;
+                @error('foto')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Terbitkan Kartu&lt;/button&gt;
+                &lt;a href="{{ route('kartu-anggota.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- kartu_anggota/edit.blade.php -->
+                        <div class="tab-pane fade" id="tab-vk1-edit" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/kartu_anggota/edit.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Edit Kartu Anggota')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Edit Kartu Anggota: {{ $kartuAnggota-&gt;anggota-&gt;nama }}&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('kartu-anggota.update', $kartuAnggota) }}" method="POST" enctype="multipart/form-data"&gt;
+            @csrf
+            @method('PUT')
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Nomor Kartu&lt;/label&gt;
+                    &lt;input type="text" name="nomor_kartu" value="{{ old('nomor_kartu', $kartuAnggota-&gt;nomor_kartu) }}"
+                           class="form-control @error('nomor_kartu') is-invalid @enderror" required&gt;
+                    @error('nomor_kartu')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Berlaku Hingga&lt;/label&gt;
+                    &lt;input type="date" name="berlaku_hingga" value="{{ old('berlaku_hingga', $kartuAnggota-&gt;berlaku_hingga) }}"
+                           class="form-control @error('berlaku_hingga') is-invalid @enderror" required&gt;
+                    @error('berlaku_hingga')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Ganti Foto (Kosongkan jika tidak ingin mengubah)&lt;/label&gt;
+                @if ($kartuAnggota-&gt;foto)
+                    &lt;div class="mb-2"&gt;
+                        &lt;img src="{{ asset('storage/' . $kartuAnggota-&gt;foto) }}" alt="Foto"
+                             width="90" height="90" class="rounded object-fit-cover border"&gt;
+                    &lt;/div&gt;
+                @endif
+                &lt;input type="file" name="foto" accept="image/*"
+                       class="form-control @error('foto') is-invalid @enderror"&gt;
+                @error('foto')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan Perubahan&lt;/button&gt;
+                &lt;a href="{{ route('kartu-anggota.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 18 ==================== -->
+                <section class="slide-item" data-title="Tahap 14: View CRUD Buku">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 14 — View CRUD Katalog Buku (<code>resources/views/buku/</code>)</h2>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-vb-index" type="button" role="tab">index.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vb-create" type="button" role="tab">create.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vb-edit" type="button" role="tab">edit.blade.php</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- buku/index.blade.php -->
+                        <div class="tab-pane fade show active" id="tab-vb-index" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/buku/index.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Katalog Buku')
+
+@section('content')
+&lt;div class="d-flex justify-content-between align-items-center mb-3"&gt;
+    &lt;h3 class="mb-0"&gt;Katalog Buku&lt;/h3&gt;
+    &lt;a href="{{ route('buku.create') }}" class="btn btn-primary"&gt;+ Tambah Buku&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="table-responsive"&gt;
+        &lt;table class="table table-bordered table-hover align-middle mb-0"&gt;
+            &lt;thead class="table-light"&gt;
+                &lt;tr&gt;
+                    &lt;th width="5%"&gt;No&lt;/th&gt;
+                    &lt;th width="10%"&gt;Cover&lt;/th&gt;
+                    &lt;th&gt;Kode&lt;/th&gt;
+                    &lt;th&gt;Judul Buku&lt;/th&gt;
+                    &lt;th&gt;Penulis&lt;/th&gt;
+                    &lt;th width="9%"&gt;Stok&lt;/th&gt;
+                    &lt;th width="13%"&gt;Dipinjam&lt;/th&gt;
+                    &lt;th width="16%"&gt;Aksi&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @forelse ($bukus as $buku)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                        &lt;td class="text-center"&gt;
+                            @if ($buku-&gt;cover)
+                                &lt;img src="{{ asset('storage/' . $buku-&gt;cover) }}" alt="{{ $buku-&gt;judul }}"
+                                     width="52" height="68" class="rounded object-fit-cover border"&gt;
+                            @else
+                                &lt;span class="text-muted small"&gt;No cover&lt;/span&gt;
+                            @endif
+                        &lt;/td&gt;
+                        &lt;td&gt;&lt;code&gt;{{ $buku-&gt;kode_buku }}&lt;/code&gt;&lt;/td&gt;
+                        &lt;td class="fw-semibold"&gt;{{ $buku-&gt;judul }}&lt;/td&gt;
+                        &lt;td&gt;{{ $buku-&gt;penulis }}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;span class="badge {{ $buku-&gt;stok &gt; 0 ? 'text-bg-success' : 'text-bg-danger' }}"&gt;
+                                {{ $buku-&gt;stok }}
+                            &lt;/span&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;&lt;span class="badge text-bg-secondary"&gt;{{ $buku-&gt;peminjamans_count }}x&lt;/span&gt;&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;a href="{{ route('buku.edit', $buku) }}" class="btn btn-sm btn-warning"&gt;Edit&lt;/a&gt;
+                            &lt;form action="{{ route('buku.destroy', $buku) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Hapus buku ini?')"&gt;
+                                @csrf
+                                @method('DELETE')
+                                &lt;button type="submit" class="btn btn-sm btn-danger"&gt;Hapus&lt;/button&gt;
+                            &lt;/form&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                @empty
+                    &lt;tr&gt;
+                        &lt;td colspan="8" class="text-center text-muted py-4"&gt;Belum ada data buku.&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforelse
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- buku/create.blade.php -->
+                        <div class="tab-pane fade" id="tab-vb-create" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/buku/create.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Tambah Buku')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Tambah Buku Baru&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('buku.store') }}" method="POST" enctype="multipart/form-data"&gt;
+            @csrf
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-4 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Kode Buku&lt;/label&gt;
+                    &lt;input type="text" name="kode_buku" value="{{ old('kode_buku') }}" placeholder="Contoh: BK-001"
+                           class="form-control @error('kode_buku') is-invalid @enderror" required&gt;
+                    @error('kode_buku')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-8 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Judul Buku&lt;/label&gt;
+                    &lt;input type="text" name="judul" value="{{ old('judul') }}"
+                           class="form-control @error('judul') is-invalid @enderror" required&gt;
+                    @error('judul')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-8 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Penulis&lt;/label&gt;
+                    &lt;input type="text" name="penulis" value="{{ old('penulis') }}"
+                           class="form-control @error('penulis') is-invalid @enderror" required&gt;
+                    @error('penulis')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-4 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Stok Awal&lt;/label&gt;
+                    &lt;input type="number" name="stok" value="{{ old('stok', 1) }}" min="0"
+                           class="form-control @error('stok') is-invalid @enderror" required&gt;
+                    @error('stok')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Cover Buku (Opsional, maks. 2MB)&lt;/label&gt;
+                &lt;input type="file" name="cover" accept="image/*"
+                       class="form-control @error('cover') is-invalid @enderror"&gt;
+                @error('cover')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan&lt;/button&gt;
+                &lt;a href="{{ route('buku.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- buku/edit.blade.php -->
+                        <div class="tab-pane fade" id="tab-vb-edit" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/buku/edit.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Edit Buku')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Edit Data Buku&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('buku.update', $buku) }}" method="POST" enctype="multipart/form-data"&gt;
+            @csrf
+            @method('PUT')
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-4 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Kode Buku&lt;/label&gt;
+                    &lt;input type="text" name="kode_buku" value="{{ old('kode_buku', $buku-&gt;kode_buku) }}"
+                           class="form-control @error('kode_buku') is-invalid @enderror" required&gt;
+                    @error('kode_buku')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-8 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Judul Buku&lt;/label&gt;
+                    &lt;input type="text" name="judul" value="{{ old('judul', $buku-&gt;judul) }}"
+                           class="form-control @error('judul') is-invalid @enderror" required&gt;
+                    @error('judul')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-8 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Penulis&lt;/label&gt;
+                    &lt;input type="text" name="penulis" value="{{ old('penulis', $buku-&gt;penulis) }}"
+                           class="form-control @error('penulis') is-invalid @enderror" required&gt;
+                    @error('penulis')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-4 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Stok&lt;/label&gt;
+                    &lt;input type="number" name="stok" value="{{ old('stok', $buku-&gt;stok) }}" min="0"
+                           class="form-control @error('stok') is-invalid @enderror" required&gt;
+                    @error('stok')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Ganti Cover (Kosongkan jika tidak ingin mengubah)&lt;/label&gt;
+                @if ($buku-&gt;cover)
+                    &lt;div class="mb-2"&gt;
+                        &lt;img src="{{ asset('storage/' . $buku-&gt;cover) }}" alt="{{ $buku-&gt;judul }}"
+                             width="80" height="105" class="rounded object-fit-cover border"&gt;
+                    &lt;/div&gt;
+                @endif
+                &lt;input type="file" name="cover" accept="image/*"
+                       class="form-control @error('cover') is-invalid @enderror"&gt;
+                @error('cover')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan Perubahan&lt;/button&gt;
+                &lt;a href="{{ route('buku.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 19 ==================== -->
+                <section class="slide-item" data-title="Tahap 15: View CRUD Peminjaman">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 15 — View CRUD Sirkulasi Peminjaman (<code>resources/views/peminjaman/</code>)</h2>
+
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-vpj-index" type="button" role="tab">index.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vpj-create" type="button" role="tab">create.blade.php</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-vpj-edit" type="button" role="tab">edit.blade.php</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- peminjaman/index.blade.php -->
+                        <div class="tab-pane fade show active" id="tab-vpj-index" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/peminjaman/index.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Sirkulasi Peminjaman')
+
+@section('content')
+&lt;div class="d-flex justify-content-between align-items-center mb-3"&gt;
+    &lt;h3 class="mb-0"&gt;Daftar Peminjaman Buku&lt;/h3&gt;
+    &lt;a href="{{ route('peminjaman.create') }}" class="btn btn-primary"&gt;+ Catat Peminjaman&lt;/a&gt;
+&lt;/div&gt;
+
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="table-responsive"&gt;
+        &lt;table class="table table-bordered table-hover align-middle mb-0"&gt;
+            &lt;thead class="table-light"&gt;
+                &lt;tr&gt;
+                    &lt;th width="5%"&gt;No&lt;/th&gt;
+                    &lt;th&gt;Peminjam (Anggota)&lt;/th&gt;
+                    &lt;th&gt;Buku yang Dipinjam&lt;/th&gt;
+                    &lt;th&gt;Tgl Pinjam&lt;/th&gt;
+                    &lt;th&gt;Tgl Kembali&lt;/th&gt;
+                    &lt;th&gt;Status&lt;/th&gt;
+                    &lt;th width="16%"&gt;Aksi&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+                @forelse ($peminjamans as $pinjam)
+                    &lt;tr&gt;
+                        &lt;td&gt;{{ $loop-&gt;iteration }}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;div class="fw-semibold"&gt;{{ $pinjam-&gt;anggota-&gt;nama }}&lt;/div&gt;
+                            &lt;small class="text-muted"&gt;{{ $pinjam-&gt;anggota-&gt;nim }}&lt;/small&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;div class="fw-semibold"&gt;{{ $pinjam-&gt;buku-&gt;judul }}&lt;/div&gt;
+                            &lt;small class="text-muted"&gt;{{ $pinjam-&gt;buku-&gt;kode_buku }}&lt;/small&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;{{ $pinjam-&gt;tanggal_pinjam }}&lt;/td&gt;
+                        &lt;td&gt;{{ $pinjam-&gt;tanggal_kembali ?? '-' }}&lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;span class="badge {{ $pinjam-&gt;status === 'Dipinjam' ? 'text-bg-warning' : 'text-bg-success' }}"&gt;
+                                {{ $pinjam-&gt;status }}
+                            &lt;/span&gt;
+                        &lt;/td&gt;
+                        &lt;td&gt;
+                            &lt;a href="{{ route('peminjaman.edit', $pinjam) }}" class="btn btn-sm btn-warning"&gt;Update&lt;/a&gt;
+                            &lt;form action="{{ route('peminjaman.destroy', $pinjam) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Hapus catatan peminjaman ini?')"&gt;
+                                @csrf
+                                @method('DELETE')
+                                &lt;button type="submit" class="btn btn-sm btn-danger"&gt;Hapus&lt;/button&gt;
+                            &lt;/form&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                @empty
+                    &lt;tr&gt;
+                        &lt;td colspan="7" class="text-center text-muted py-4"&gt;Belum ada transaksi peminjaman.&lt;/td&gt;
+                    &lt;/tr&gt;
+                @endforelse
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- peminjaman/create.blade.php -->
+                        <div class="tab-pane fade" id="tab-vpj-create" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/peminjaman/create.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Catat Peminjaman')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Catat Transaksi Peminjaman Baru&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;form action="{{ route('peminjaman.store') }}" method="POST"&gt;
+            @csrf
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Anggota Peminjam&lt;/label&gt;
+                &lt;select name="anggota_id" class="form-select @error('anggota_id') is-invalid @enderror" required&gt;
+                    &lt;option value=""&gt;-- Pilih Anggota --&lt;/option&gt;
+                    @foreach ($anggotas as $anggota)
+                        &lt;option value="{{ $anggota-&gt;id }}" {{ old('anggota_id') == $anggota-&gt;id ? 'selected' : '' }}&gt;
+                            {{ $anggota-&gt;nim }} - {{ $anggota-&gt;nama }}
+                        &lt;/option&gt;
+                    @endforeach
+                &lt;/select&gt;
+                @error('anggota_id')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="mb-3"&gt;
+                &lt;label class="form-label"&gt;Buku (Hanya Stok Tersedia)&lt;/label&gt;
+                &lt;select name="buku_id" class="form-select @error('buku_id') is-invalid @enderror" required&gt;
+                    &lt;option value=""&gt;-- Pilih Buku --&lt;/option&gt;
+                    @foreach ($bukus as $buku)
+                        &lt;option value="{{ $buku-&gt;id }}" {{ old('buku_id') == $buku-&gt;id ? 'selected' : '' }}&gt;
+                            [{{ $buku-&gt;kode_buku }}] {{ $buku-&gt;judul }} (Sisa Stok: {{ $buku-&gt;stok }})
+                        &lt;/option&gt;
+                    @endforeach
+                &lt;/select&gt;
+                @error('buku_id')
+                    &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                @enderror
+            &lt;/div&gt;
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Tanggal Pinjam&lt;/label&gt;
+                    &lt;input type="date" name="tanggal_pinjam" value="{{ old('tanggal_pinjam', date('Y-m-d')) }}"
+                           class="form-control @error('tanggal_pinjam') is-invalid @enderror" required&gt;
+                    @error('tanggal_pinjam')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Rencana / Tanggal Kembali (Opsional)&lt;/label&gt;
+                    &lt;input type="date" name="tanggal_kembali" value="{{ old('tanggal_kembali') }}"
+                           class="form-control @error('tanggal_kembali') is-invalid @enderror"&gt;
+                    @error('tanggal_kembali')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan Peminjaman&lt;/button&gt;
+                &lt;a href="{{ route('peminjaman.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- peminjaman/edit.blade.php -->
+                        <div class="tab-pane fade" id="tab-vpj-edit" role="tabpanel">
+                            <div class="code-block mb-0">
+                                <div class="code-header">
+                                    <span>resources/views/peminjaman/edit.blade.php</span>
+                                    <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                                </div>
+                                <pre><code>@extends('layouts.app')
+
+@section('title', 'Update Status Peminjaman')
+
+@section('content')
+&lt;div class="card shadow-sm"&gt;
+    &lt;div class="card-header bg-white fw-bold"&gt;Update Pengembalian / Status Peminjaman&lt;/div&gt;
+    &lt;div class="card-body"&gt;
+        &lt;div class="alert alert-light border small mb-3"&gt;
+            <strong>Peminjam:</strong> {{ $peminjaman-&gt;anggota-&gt;nama }} ({{ $peminjaman-&gt;anggota-&gt;nim }}) &lt;br&gt;
+            <strong>Buku:</strong> {{ $peminjaman-&gt;buku-&gt;judul }} | <strong>Tgl Pinjam:</strong> {{ $peminjaman-&gt;tanggal_pinjam }}
+        &lt;/div&gt;
+
+        &lt;form action="{{ route('peminjaman.update', $peminjaman) }}" method="POST"&gt;
+            @csrf
+            @method('PUT')
+
+            &lt;div class="row"&gt;
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Status Peminjaman&lt;/label&gt;
+                    &lt;select name="status" class="form-select @error('status') is-invalid @enderror" required&gt;
+                        &lt;option value="Dipinjam" {{ old('status', $peminjaman-&gt;status) === 'Dipinjam' ? 'selected' : '' }}&gt;Dipinjam&lt;/option&gt;
+                        &lt;option value="Dikembalikan" {{ old('status', $peminjaman-&gt;status) === 'Dikembalikan' ? 'selected' : '' }}&gt;Dikembalikan&lt;/option&gt;
+                    &lt;/select&gt;
+                    @error('status')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+
+                &lt;div class="col-md-6 mb-3"&gt;
+                    &lt;label class="form-label"&gt;Tanggal Kembali&lt;/label&gt;
+                    &lt;input type="date" name="tanggal_kembali" value="{{ old('tanggal_kembali', $peminjaman-&gt;tanggal_kembali ?? date('Y-m-d')) }}"
+                           class="form-control @error('tanggal_kembali') is-invalid @enderror"&gt;
+                    @error('tanggal_kembali')
+                        &lt;div class="invalid-feedback"&gt;{{ $message }}&lt;/div&gt;
+                    @enderror
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="d-flex gap-2"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Simpan Status&lt;/button&gt;
+                &lt;a href="{{ route('peminjaman.index') }}" class="btn btn-secondary"&gt;Batal&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/form&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+@endsection</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 20 ==================== -->
+                <section class="slide-item" data-title="Tahap 16: Pengujian & Troubleshooting">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Tahap 16 — Pengujian 4 Relasi &amp; Troubleshooting Umum</h2>
+
+                    <div class="code-block mb-3">
+                        <div class="code-header">
+                            <span>Terminal — Jalankan Server Lokal</span>
+                            <button type="button" class="btn btn-outline-light btn-copy">Salin Kode</button>
+                        </div>
+                        <pre><code>php artisan serve</code></pre>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">Skenario Uji Coba untuk Memverifikasi Jawaban Soal:</h6>
+                    <ol class="small mb-4">
+                        <li class="mb-1"><strong>Uji Master Anggota:</strong> Tambah 2 data anggota di menu <code>/anggota</code>. Pastikan status kartu masih <em>Belum Punya Kartu</em>.</li>
+                        <li class="mb-1"><strong>Uji Relasi 1-to-1 (Kartu Anggota):</strong> Buka <code>/kartu-anggota/create</code>, terbitkan kartu beserta foto untuk Anggota 1. Cek kembali form tambah kartu &mdash; Anggota 1 otomatis hilang dari dropdown (menjamin 1 anggota = 1 kartu).</li>
+                        <li class="mb-1"><strong>Uji Katalog Buku:</strong> Tambahkan 2 judul buku dengan stok masing-masing <code>2</code> dan unggah gambar cover.</li>
+                        <li class="mb-1"><strong>Uji Relasi 1-to-N &amp; M-to-N (Peminjaman):</strong> Catat 2 transaksi peminjaman berbeda untuk Anggota 1. Cek menu <strong>Buku</strong> (stok berkurang otomatis) dan klik tombol <strong>Riwayat</strong> pada Anggota 1 di menu <strong>Anggota</strong> untuk melihat daftar buku dari relasi <em>Many-to-Many</em>.</li>
+                        <li class="mb-1"><strong>Uji Pengembalian:</strong> Klik <strong>Update</strong> pada salah satu peminjaman dan ubah status menjadi <code>Dikembalikan</code>, lalu pastikan stok buku bertambah kembali.</li>
+                    </ol>
+
+                    <h6 class="fw-bold mb-2">Troubleshooting Kendala Umum:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm mb-0 small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="36%">Kendala / Error</th>
+                                    <th>Solusi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Foto kartu / cover buku tidak muncul</td>
+                                    <td>Pastikan sudah menjalankan <code>php artisan storage:link</code> dan path di view memakai <code>asset('storage/' . $path)</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Duplicate entry pada <code>kartu_anggota.anggota_id</code></td>
+                                    <td>Wajar jika mencoba mendaftarkan 2 kartu untuk 1 anggota yang sama karena aturan relasi <strong>One-to-One</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Error <code>419 Page Expired</code> saat submit form</td>
+                                    <td>Pastikan direktif <code>@csrf</code> ada di dalam setiap form <code>POST</code>, <code>PUT</code>, dan <code>DELETE</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Gambar tidak terunggah saat simpan/edit</td>
+                                    <td>Pastikan tag <code>&lt;form&gt;</code> memiliki atribut <code>enctype="multipart/form-data"</code>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer Kontrol Tetap di Bawah -->
+<footer class="fixed-bottom bg-white border-top">
+    <div class="progress footer-progress">
+        <div class="progress-bar" id="slideProgressBar" role="progressbar" style="width: 5%;"></div>
+    </div>
+    <div class="container-fluid slide-wrapper py-2 d-flex justify-content-between align-items-center">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-3" id="btnPrev">
+            &larr; Sebelumnya
+        </button>
+        <span class="text-secondary small fw-medium" id="bottomSlideIndicator">
+            Slide 1 dari 20
+        </span>
+        <button type="button" class="btn btn-primary btn-sm px-3" id="btnNext">
+            Selanjutnya &rarr;
+        </button>
+    </div>
+</footer>
+
+<!-- Bootstrap 5.3 JS Bundle CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    (function () {
+        const slides = Array.from(document.querySelectorAll('.slide-item'));
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+
+        const topIndicator = document.getElementById('topSlideIndicator');
+        const bottomIndicator = document.getElementById('bottomSlideIndicator');
+        const progressBar = document.getElementById('slideProgressBar');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const slideMenuList = document.getElementById('slideMenuList');
+        const offcanvasEl = document.getElementById('offcanvasSlides');
+
+        // Bangun daftar menu slide di Offcanvas
+        slides.forEach((slide, index) => {
+            const title = slide.getAttribute('data-title') || `Slide ${index + 1}`;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'list-group-item list-group-item-action slide-nav-btn small py-2';
+            btn.textContent = `${index + 1}. ${title}`;
+            btn.addEventListener('click', () => {
+                goToSlide(index);
+                const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+                if (offcanvasInstance) {
+                    offcanvasInstance.hide();
+                }
+            });
+            slideMenuList.appendChild(btn);
+        });
+
+        const menuButtons = Array.from(slideMenuList.querySelectorAll('.slide-nav-btn'));
+
+        // Fungsi pindah slide
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+
+            slides[currentIndex].classList.remove('active');
+            currentIndex = index;
+            slides[currentIndex].classList.add('active');
+
+            const slideNum = currentIndex + 1;
+            topIndicator.textContent = `Slide ${slideNum} / ${totalSlides}`;
+            bottomIndicator.textContent = `Slide ${slideNum} dari ${totalSlides}`;
+            progressBar.style.width = `${(slideNum / totalSlides) * 100}%`;
+
+            btnPrev.disabled = currentIndex === 0;
+            btnNext.disabled = currentIndex === totalSlides - 1;
+
+            menuButtons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === currentIndex);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+        btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+        // Navigasi keyboard (ArrowLeft & ArrowRight)
+        document.addEventListener('keydown', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+            if (e.key === 'ArrowRight') {
+                goToSlide(currentIndex + 1);
+            } else if (e.key === 'ArrowLeft') {
+                goToSlide(currentIndex - 1);
+            }
+        });
+
+        // Fungsi Salin Kode
+        function copyText(text, button) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                const originalText = button.textContent;
+                button.textContent = 'Tersalin!';
+                button.classList.remove('btn-outline-light');
+                button.classList.add('btn-success');
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('btn-success');
+                    button.classList.add('btn-outline-light');
+                }, 1500);
+            } catch (err) {
+                button.textContent = 'Gagal salin';
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        document.querySelectorAll('.btn-copy').forEach((button) => {
+            button.addEventListener('click', () => {
+                const codeBlock = button.closest('.code-block');
+                const codeEl = codeBlock ? codeBlock.querySelector('pre code') : null;
+                if (codeEl) {
+                    copyText(codeEl.textContent, button);
+                }
+            });
+        });
+
+        // Inisialisasi slide pertama
+        goToSlide(0);
+    })();
+</script>
+</body>
+</html>
