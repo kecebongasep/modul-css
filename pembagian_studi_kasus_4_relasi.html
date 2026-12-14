@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembagian Soal &amp; 4 Studi Kasus Praktikum Laravel 13 (Diva, Hizam, Baim, Risky)</title>
+    <!-- Bootstrap 5.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 64px;
+            padding-bottom: 84px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* Container slide utama */
+        .slide-wrapper {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .slide-item {
+            display: none;
+        }
+
+        .slide-item.active {
+            display: block;
+        }
+
+        .slide-card {
+            min-height: calc(100vh - 175px);
+        }
+
+        /* Daftar slide di offcanvas */
+        .slide-nav-btn.active {
+            background-color: #0d6efd;
+            color: #ffffff;
+            border-color: #0d6efd;
+        }
+
+        /* Progress bar tipis di atas footer */
+        .footer-progress {
+            height: 4px;
+            border-radius: 0;
+        }
+
+        .rel-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header / Navbar Atas -->
+<nav class="navbar bg-white border-bottom fixed-top py-2">
+    <div class="container-fluid slide-wrapper d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSlides" aria-controls="offcanvasSlides">
+                Daftar Slide
+            </button>
+            <span class="navbar-brand mb-0 h6 fw-semibold text-truncate" style="max-width: 58vw;">
+                Pembagian 4 Studi Kasus Database (Diva, Hizam, Baim, Risky)
+            </span>
+        </div>
+        <span class="badge text-bg-light border text-dark fw-medium px-3 py-2" id="topSlideIndicator">
+            Slide 1 / 7
+        </span>
+    </div>
+</nav>
+
+<!-- Offcanvas Daftar Slide -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSlides" aria-labelledby="offcanvasSlidesLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fs-6 fw-bold" id="offcanvasSlidesLabel">Daftar Isi Slide (7 Slide)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-2">
+        <div class="list-group list-group-flush" id="slideMenuList">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+    </div>
+</div>
+
+<!-- Konten Utama Slide -->
+<main class="container-fluid py-3">
+    <div class="slide-wrapper">
+        <div class="card bg-white border shadow-sm slide-card">
+            <div class="card-body p-4 p-md-5">
+
+                <!-- ==================== SLIDE 1 ==================== -->
+                <section class="slide-item active" data-title="Sampul & Pembagian Nama">
+                    <div class="py-2">
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge text-bg-primary">Soal Praktikum Mandiri</span>
+                            <span class="badge text-bg-dark">4 Tabel &amp; 4 Relasi Database</span>
+                            <span class="badge text-bg-success">Laravel 13</span>
+                        </div>
+                        <h1 class="display-6 fw-bold text-dark mb-2">Pembagian 4 Studi Kasus Proyek: 4 Tabel &amp; 4 Relasi Database</h1>
+                        <p class="lead text-secondary mb-4">
+                            Setiap peserta mendapatkan satu studi kasus aplikasi web unik berbasis <strong>Laravel 13</strong> yang wajib menerapkan <strong>4 tabel database</strong> dengan <strong>4 relasi Eloquent</strong> (<em>One-to-One</em>, <em>One-to-Many</em>, dan <em>Many-to-Many</em>).
+                        </p>
+
+                        <h6 class="fw-bold text-uppercase text-secondary small mb-3">Daftar Pembagian Studi Kasus Per Peserta</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="card border-primary h-100">
+                                    <div class="card-body p-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="badge text-bg-primary">1. DIVA</span>
+                                            <span class="small text-muted fw-semibold">Slide 3</span>
+                                        </div>
+                                        <h5 class="h6 fw-bold mb-1">Sistem Klinik &amp; Rekam Medis (<code>KlinikSehat</code>)</h5>
+                                        <p class="small text-secondary mb-0">
+                                            Tabel: <code>pasien</code>, <code>kartu_berobat</code>, <code>dokter</code>, <code>pemeriksaan</code>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-success h-100">
+                                    <div class="card-body p-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="badge text-bg-success">2. HIZAM</span>
+                                            <span class="small text-muted fw-semibold">Slide 4</span>
+                                        </div>
+                                        <h5 class="h6 fw-bold mb-1">Sistem Event &amp; Tiket Workshop (<code>EventKampus</code>)</h5>
+                                        <p class="small text-secondary mb-0">
+                                            Tabel: <code>peserta</code>, <code>badge_peserta</code>, <code>workshop</code>, <code>registrasi</code>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-dark h-100">
+                                    <div class="card-body p-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="badge text-bg-dark">3. BAIM</span>
+                                            <span class="small text-muted fw-semibold">Slide 5</span>
+                                        </div>
+                                        <h5 class="h6 fw-bold mb-1">Sistem Armada &amp; Perjalanan Dinas (<code>ArmadaKantor</code>)</h5>
+                                        <p class="small text-secondary mb-0">
+                                            Tabel: <code>sopir</code>, <code>sim_sopir</code>, <code>kendaraan</code>, <code>perjalanan</code>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-info h-100">
+                                    <div class="card-body p-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="badge text-bg-info">4. RISKY</span>
+                                            <span class="small text-muted fw-semibold">Slide 6</span>
+                                        </div>
+                                        <h5 class="h6 fw-bold mb-1">Sistem Kursus &amp; Sertifikasi (<code>SkillAcademy</code>)</h5>
+                                        <p class="small text-secondary mb-0">
+                                            Tabel: <code>siswa</code>, <code>profil_siswa</code>, <code>kelas</code>, <code>pendaftaran_kelas</code>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-secondary mb-0 small" role="alert">
+                            <strong>Panduan Navigasi:</strong> Gunakan tombol <strong>Sebelumnya</strong> / <strong>Selanjutnya</strong> di bagian bawah, tombol panah <strong>Kiri (&larr;) / Kanan (&rarr;)</strong> pada keyboard, atau klik <strong>Daftar Slide</strong> di pojok kiri atas untuk langsung menuju studi kasus masing-masing.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 2 ==================== -->
+                <section class="slide-item" data-title="Ketentuan Teknis Umum">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Ketentuan Teknis &amp; Spesifikasi Wajib (Semua Peserta)</h2>
+                    <p class="small text-secondary mb-3">
+                        Seluruh peserta (<strong>Diva, Hizam, Baim, dan Risky</strong>) wajib membangun aplikasi masing-masing dari awal tanpa tutorial langkah demi langkah dengan memenuhi standar arsitektur berikut:
+                    </p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-2 small">Stack &amp; Arsitektur Aplikasi</div>
+                                <div class="card-body p-3 small">
+                                    <ul class="mb-0 ps-3">
+                                        <li class="mb-1"><strong>Framework:</strong> Laravel 13 (PHP 8.3+ &amp; MySQL).</li>
+                                        <li class="mb-1"><strong>Antarmuka:</strong> Blade Templating + Bootstrap 5 CDN (Master Layout + Halaman CRUD).</li>
+                                        <li class="mb-1"><strong>Routing:</strong> Routing manual eksplisit (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>) di <code>routes/web.php</code>.</li>
+                                        <li class="mb-0"><strong>Model Eloquent:</strong> Menggunakan PHP Attributes <code>#[Table]</code> dan <code>#[Fillable]</code>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-2 small">Pola 4 Relasi Database Wajib</div>
+                                <div class="card-body p-3 small">
+                                    <ol class="mb-0 ps-3">
+                                        <li class="mb-1"><strong>One-to-One (<code>1:1</code>):</strong> Master Utama &harr; Tabel Detail (<code>hasOne</code> / <code>belongsTo</code> + constraint <code>unique</code>).</li>
+                                        <li class="mb-1"><strong>One-to-Many (<code>1:N</code>):</strong> Master Utama &rarr; Tabel Transaksi (<code>hasMany</code> / <code>belongsTo</code>).</li>
+                                        <li class="mb-1"><strong>One-to-Many (<code>1:N</code>):</strong> Master Kedua &rarr; Tabel Transaksi (<code>hasMany</code> / <code>belongsTo</code>).</li>
+                                        <li class="mb-0"><strong>Many-to-Many (<code>M:N</code>):</strong> Master Utama &harr; Master Kedua via Tabel Transaksi (<code>belongsToMany</code> + <code>withPivot</code>).</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">Fitur Fungsional Minimal yang Harus Berjalan:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered mb-0 small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="28%">Fitur</th>
+                                    <th>Ketentuan Implementasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Full CRUD 4 Tabel</strong></td>
+                                    <td>Setiap tabel memiliki fitur Lihat Data (<code>index</code>), Tambah (<code>create/store</code>), Ubah (<code>edit/update</code>), dan Hapus (<code>destroy</code>).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Proteksi Relasi 1-to-1</strong></td>
+                                    <td>Form tambah data detail (1:1) hanya menampilkan entitas master yang belum memiliki pasangan (<code>doesntHave</code>).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Halaman Riwayat M-to-N</strong></td>
+                                    <td>Tersedia tombol khusus pada tabel Master Utama untuk menampilkan daftar relasi <em>Many-to-Many</em> beserta kolom atribut <code>pivot</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Upload &amp; Hapus Gambar</strong></td>
+                                    <td>Minimal 2 kolom gambar/dokumen diunggah ke <code>storage/app/public</code> (<code>storage:link</code>) dan otomatis dihapus saat data diedit/dihapus.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Validasi &amp; Logika Bisnis</strong></td>
+                                    <td>Validasi input server-side (<code>@error</code> &amp; <code>old()</code>) serta sinkronisasi kuota/status sesuai aturan masing-masing studi kasus.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 3: DIVA ==================== -->
+                <section class="slide-item" data-title="1. DIVA — KlinikSehat">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-2 mb-3 gap-2">
+                        <h2 class="h4 fw-bold mb-0">Studi Kasus 1: Sistem Klinik &amp; Rekam Medis (<code>KlinikSehat</code>)</h2>
+                        <span class="badge text-bg-primary fs-6 px-3 py-2">Peserta: DIVA</span>
+                    </div>
+
+                    <div class="alert alert-primary border-primary py-2 px-3 small mb-3">
+                        <strong>Deskripsi Proyek:</strong> Aplikasi administrasi klinik rawat jalan untuk mengelola data pasien, penerbitan kartu berobat (nomor rekam medis), data dokter spesialis, dan catatan riwayat pemeriksaan pasien.
+                    </div>
+
+                    <!-- 4 Relasi -->
+                    <div class="row g-2 mb-3 small">
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-primary rel-badge mb-1">Relasi 1 (1:1) — hasOne / belongsTo</span>
+                                <div><code>pasien</code> &harr; <code>kartu_berobat</code>: Satu pasien hanya memiliki satu nomor rekam medis resmi.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-success rel-badge mb-1">Relasi 2 (1:N) — hasMany / belongsTo</span>
+                                <div><code>pasien</code> &rarr; <code>pemeriksaan</code>: Satu pasien dapat melakukan banyak kunjungan pemeriksaan.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-dark rel-badge mb-1">Relasi 3 (1:N) — hasMany / belongsTo</span>
+                                <div><code>dokter</code> &rarr; <code>pemeriksaan</code>: Satu dokter menangani banyak catatan pemeriksaan pasien.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-info rel-badge mb-1">Relasi 4 (M:N) — belongsToMany</span>
+                                <div><code>pasien</code> &harr; <code>dokter</code> via <code>pemeriksaan</code> (pivot: <code>tanggal_periksa</code>, <code>keluhan</code>, <code>diagnosa</code>).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Tabel -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">1. Tabel <code>pasien</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>nik</code></td><td>VARCHAR(20)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>nama</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>tanggal_lahir</code></td><td>DATE</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>no_hp</code></td><td>VARCHAR(20)</td><td>Wajib diisi</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">2. Tabel <code>kartu_berobat</code> (Detail 1:1)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>pasien_id</code></td><td>BIGINT</td><td>Unique FK &rarr; <code>pasien.id</code></td></tr>
+                                        <tr><td><code>no_rm</code></td><td>VARCHAR(30)</td><td>Unique (No. Rekam Medis)</td></tr>
+                                        <tr><td><code>golongan_darah</code></td><td>VARCHAR(5)</td><td>A / B / AB / O</td></tr>
+                                        <tr><td><code>foto_pasien</code></td><td>VARCHAR(255)</td><td>Nullable (Upload gambar)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">3. Tabel <code>dokter</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>kode_dokter</code></td><td>VARCHAR(20)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>nama_dokter</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>spesialisasi</code></td><td>VARCHAR(100)</td><td>Poli Umum / Gigi / Anak</td></tr>
+                                        <tr><td><code>foto_dokter</code></td><td>VARCHAR(255)</td><td>Nullable (Upload gambar)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">4. Tabel <code>pemeriksaan</code> (Transaksi &amp; Pivot)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>pasien_id</code></td><td>BIGINT</td><td>FK &rarr; <code>pasien.id</code></td></tr>
+                                        <tr><td><code>dokter_id</code></td><td>BIGINT</td><td>FK &rarr; <code>dokter.id</code></td></tr>
+                                        <tr><td><code>tanggal_periksa</code></td><td>DATE</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>keluhan</code> &amp; <code>diagnosa</code></td><td>TEXT</td><td>Keluhan &amp; hasil diagnosa</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border mb-0 small">
+                        <strong>Aturan Bisnis Khusus Diva:</strong> Setiap pasien maksimal hanya dapat dibuatkan 1 kartu berobat (dropdown tambah kartu hanya menampilkan pasien yang belum memiliki <code>no_rm</code>). Halaman detail/riwayat pasien harus menampilkan nomor rekam medis (1:1) beserta daftar dokter yang pernah memeriksa dan hasil diagnosanya (M:N).
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 4: HIZAM ==================== -->
+                <section class="slide-item" data-title="2. HIZAM — EventKampus">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-2 mb-3 gap-2">
+                        <h2 class="h4 fw-bold mb-0">Studi Kasus 2: Sistem Event Organizer &amp; Workshop (<code>EventKampus</code>)</h2>
+                        <span class="badge text-bg-success fs-6 px-3 py-2">Peserta: HIZAM</span>
+                    </div>
+
+                    <div class="alert alert-success border-success py-2 px-3 small mb-3">
+                        <strong>Deskripsi Proyek:</strong> Aplikasi manajemen acara seminar dan workshop kampus untuk mendata peserta, menerbitkan <em>e-badge</em> identitas peserta, mengelola sesi workshop beserta kuota kursi, dan mencatat pendaftaran workshop.
+                    </div>
+
+                    <!-- 4 Relasi -->
+                    <div class="row g-2 mb-3 small">
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-primary rel-badge mb-1">Relasi 1 (1:1) — hasOne / belongsTo</span>
+                                <div><code>peserta</code> &harr; <code>badge_peserta</code>: Satu peserta hanya diterbitkan satu <em>e-badge</em> identitas unik.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-success rel-badge mb-1">Relasi 2 (1:N) — hasMany / belongsTo</span>
+                                <div><code>peserta</code> &rarr; <code>registrasi</code>: Satu peserta dapat mendaftar pada beberapa sesi workshop.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-dark rel-badge mb-1">Relasi 3 (1:N) — hasMany / belongsTo</span>
+                                <div><code>workshop</code> &rarr; <code>registrasi</code>: Satu sesi workshop menampung banyak pendaftaran peserta.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-info rel-badge mb-1">Relasi 4 (M:N) — belongsToMany</span>
+                                <div><code>peserta</code> &harr; <code>workshop</code> via <code>registrasi</code> (pivot: <code>tanggal_daftar</code>, <code>status_hadir</code>).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Tabel -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">1. Tabel <code>peserta</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>email</code></td><td>VARCHAR(255)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>nama_peserta</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>instansi</code></td><td>VARCHAR(150)</td><td>Asal kampus / instansi</td></tr>
+                                        <tr><td><code>no_wa</code></td><td>VARCHAR(20)</td><td>Nomor WhatsApp aktif</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">2. Tabel <code>badge_peserta</code> (Detail 1:1)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>peserta_id</code></td><td>BIGINT</td><td>Unique FK &rarr; <code>peserta.id</code></td></tr>
+                                        <tr><td><code>kode_badge</code></td><td>VARCHAR(30)</td><td>Unique (Contoh: BDG-001)</td></tr>
+                                        <tr><td><code>kategori_tiket</code></td><td>VARCHAR(30)</td><td>Reguler / VIP / Panitia</td></tr>
+                                        <tr><td><code>foto_id</code></td><td>VARCHAR(255)</td><td>Nullable (Upload foto peserta)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">3. Tabel <code>workshop</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>kode_sesi</code></td><td>VARCHAR(20)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>judul_workshop</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>pembicara</code></td><td>VARCHAR(255)</td><td>Nama pemateri</td></tr>
+                                        <tr><td><code>kuota</code></td><td>INTEGER</td><td>Sisa kursi tersedia</td></tr>
+                                        <tr><td><code>poster</code></td><td>VARCHAR(255)</td><td>Nullable (Upload poster)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">4. Tabel <code>registrasi</code> (Transaksi &amp; Pivot)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>peserta_id</code></td><td>BIGINT</td><td>FK &rarr; <code>peserta.id</code></td></tr>
+                                        <tr><td><code>workshop_id</code></td><td>BIGINT</td><td>FK &rarr; <code>workshop.id</code></td></tr>
+                                        <tr><td><code>tanggal_daftar</code></td><td>DATE</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>status_hadir</code></td><td>VARCHAR(20)</td><td><code>Terdaftar</code> / <code>Hadir</code></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border mb-0 small">
+                        <strong>Aturan Bisnis Khusus Hizam:</strong> Saat peserta didaftarkan ke sebuah workshop, <strong>kuota workshop berkurang 1</strong> secara otomatis (ditolak jika kuota = 0). Jika registrasi dibatalkan/dihapus, kuota kursi kembali bertambah 1. Halaman jadwal peserta menampilkan kode badge (1:1) dan daftar workshop yang diikuti (M:N).
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 5: BAIM ==================== -->
+                <section class="slide-item" data-title="3. BAIM — ArmadaKantor">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-2 mb-3 gap-2">
+                        <h2 class="h4 fw-bold mb-0">Studi Kasus 3: Sistem Armada &amp; Perjalanan Dinas (<code>ArmadaKantor</code>)</h2>
+                        <span class="badge text-bg-dark fs-6 px-3 py-2">Peserta: BAIM</span>
+                    </div>
+
+                    <div class="alert alert-secondary border-dark py-2 px-3 small mb-3">
+                        <strong>Deskripsi Proyek:</strong> Aplikasi operasional transportasi instansi untuk mengelola data pengemudi (sopir), verifikasi dokumen SIM aktif pengemudi, inventaris unit kendaraan dinas, dan pencatatan surat tugas perjalanan.
+                    </div>
+
+                    <!-- 4 Relasi -->
+                    <div class="row g-2 mb-3 small">
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-primary rel-badge mb-1">Relasi 1 (1:1) — hasOne / belongsTo</span>
+                                <div><code>sopir</code> &harr; <code>sim_sopir</code>: Setiap sopir terhubung dengan satu data lisensi SIM aktif.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-success rel-badge mb-1">Relasi 2 (1:N) — hasMany / belongsTo</span>
+                                <div><code>sopir</code> &rarr; <code>perjalanan</code>: Satu sopir dapat menjalankan banyak jadwal perjalanan dinas.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-dark rel-badge mb-1">Relasi 3 (1:N) — hasMany / belongsTo</span>
+                                <div><code>kendaraan</code> &rarr; <code>perjalanan</code>: Satu unit kendaraan memiliki banyak catatan riwayat tugas.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-info rel-badge mb-1">Relasi 4 (M:N) — belongsToMany</span>
+                                <div><code>sopir</code> &harr; <code>kendaraan</code> via <code>perjalanan</code> (pivot: <code>tujuan</code>, <code>tgl_berangkat</code>, <code>status_tugas</code>).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Tabel -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">1. Tabel <code>sopir</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>nip</code></td><td>VARCHAR(25)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>nama_sopir</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>no_hp</code></td><td>VARCHAR(20)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>alamat</code></td><td>TEXT</td><td>Alamat domisili</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">2. Tabel <code>sim_sopir</code> (Detail 1:1)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>sopir_id</code></td><td>BIGINT</td><td>Unique FK &rarr; <code>sopir.id</code></td></tr>
+                                        <tr><td><code>nomor_sim</code></td><td>VARCHAR(30)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>jenis_sim</code></td><td>VARCHAR(10)</td><td>SIM A / SIM B1 / SIM B2</td></tr>
+                                        <tr><td><code>masa_berlaku</code></td><td>DATE</td><td>Tanggal kedaluwarsa SIM</td></tr>
+                                        <tr><td><code>scan_sim</code></td><td>VARCHAR(255)</td><td>Nullable (Upload foto SIM)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">3. Tabel <code>kendaraan</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>plat_nomor</code></td><td>VARCHAR(15)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>merk_tipe</code></td><td>VARCHAR(150)</td><td>Contoh: Toyota Avanza</td></tr>
+                                        <tr><td><code>status_unit</code></td><td>VARCHAR(20)</td><td><code>Tersedia</code> / <code>Bertugas</code></td></tr>
+                                        <tr><td><code>foto_unit</code></td><td>VARCHAR(255)</td><td>Nullable (Upload foto mobil)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">4. Tabel <code>perjalanan</code> (Transaksi &amp; Pivot)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>sopir_id</code></td><td>BIGINT</td><td>FK &rarr; <code>sopir.id</code></td></tr>
+                                        <tr><td><code>kendaraan_id</code></td><td>BIGINT</td><td>FK &rarr; <code>kendaraan.id</code></td></tr>
+                                        <tr><td><code>tujuan</code></td><td>VARCHAR(255)</td><td>Kota / lokasi tujuan</td></tr>
+                                        <tr><td><code>tgl_berangkat</code></td><td>DATE</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>status_tugas</code></td><td>VARCHAR(20)</td><td><code>Berjalan</code> / <code>Selesai</code></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border mb-0 small">
+                        <strong>Aturan Bisnis Khusus Baim:</strong> Saat surat tugas perjalanan dibuat dengan status <code>Berjalan</code>, status unit <code>kendaraan</code> otomatis berubah menjadi <code>Bertugas</code> (tidak bisa dipilih untuk perjalanan lain). Saat status tugas diubah menjadi <code>Selesai</code>, unit kendaraan otomatis kembali menjadi <code>Tersedia</code>.
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 6: RISKY ==================== -->
+                <section class="slide-item" data-title="4. RISKY — SkillAcademy">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-2 mb-3 gap-2">
+                        <h2 class="h4 fw-bold mb-0">Studi Kasus 4: Sistem Kursus &amp; Sertifikasi Keahlian (<code>SkillAcademy</code>)</h2>
+                        <span class="badge text-bg-info fs-6 px-3 py-2">Peserta: RISKY</span>
+                    </div>
+
+                    <div class="alert alert-info border-info py-2 px-3 small mb-3">
+                        <strong>Deskripsi Proyek:</strong> Aplikasi lembaga pelatihan dan sertifikasi untuk mengelola data siswa, halaman profil portofolio publik siswa, katalog kelas keahlian, serta pencatatan pendaftaran kelas dan nilai kelulusan.
+                    </div>
+
+                    <!-- 4 Relasi -->
+                    <div class="row g-2 mb-3 small">
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-primary rel-badge mb-1">Relasi 1 (1:1) — hasOne / belongsTo</span>
+                                <div><code>siswa</code> &harr; <code>profil_siswa</code>: Satu siswa hanya memiliki satu profil portofolio terhubung.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-success rel-badge mb-1">Relasi 2 (1:N) — hasMany / belongsTo</span>
+                                <div><code>siswa</code> &rarr; <code>pendaftaran_kelas</code>: Satu siswa dapat mengambil beberapa kelas pelatihan sekaligus.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-dark rel-badge mb-1">Relasi 3 (1:N) — hasMany / belongsTo</span>
+                                <div><code>kelas</code> &rarr; <code>pendaftaran_kelas</code>: Satu kelas pelatihan diikuti oleh banyak pendaftaran siswa.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="border rounded p-2 h-100 bg-light">
+                                <span class="badge text-bg-info rel-badge mb-1">Relasi 4 (M:N) — belongsToMany</span>
+                                <div><code>siswa</code> &harr; <code>kelas</code> via <code>pendaftaran_kelas</code> (pivot: <code>tanggal_gabung</code>, <code>nilai_akhir</code>, <code>status_lulus</code>).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Tabel -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">1. Tabel <code>siswa</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>nis</code></td><td>VARCHAR(20)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>nama_siswa</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>email</code></td><td>VARCHAR(255)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>no_telepon</code></td><td>VARCHAR(20)</td><td>Wajib diisi</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">2. Tabel <code>profil_siswa</code> (Detail 1:1)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>siswa_id</code></td><td>BIGINT</td><td>Unique FK &rarr; <code>siswa.id</code></td></tr>
+                                        <tr><td><code>username_github</code></td><td>VARCHAR(100)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>bio_singkat</code></td><td>TEXT</td><td>Deskripsi keahlian</td></tr>
+                                        <tr><td><code>avatar</code></td><td>VARCHAR(255)</td><td>Nullable (Upload foto profil)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">3. Tabel <code>kelas</code> (Master)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>kode_kelas</code></td><td>VARCHAR(20)</td><td>Unique, Wajib</td></tr>
+                                        <tr><td><code>nama_kelas</code></td><td>VARCHAR(255)</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>instruktur</code></td><td>VARCHAR(255)</td><td>Nama pengajar</td></tr>
+                                        <tr><td><code>biaya</code></td><td>INTEGER</td><td>Biaya kursus (Rp)</td></tr>
+                                        <tr><td><code>thumbnail</code></td><td>VARCHAR(255)</td><td>Nullable (Upload cover kelas)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border h-100">
+                                <div class="card-header bg-light fw-bold py-1 small">4. Tabel <code>pendaftaran_kelas</code> (Transaksi &amp; Pivot)</div>
+                                <table class="table table-sm table-bordered mb-0 small">
+                                    <thead class="table-light"><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>id</code></td><td>BIGINT</td><td>Primary Key</td></tr>
+                                        <tr><td><code>siswa_id</code></td><td>BIGINT</td><td>FK &rarr; <code>siswa.id</code></td></tr>
+                                        <tr><td><code>kelas_id</code></td><td>BIGINT</td><td>FK &rarr; <code>kelas.id</code></td></tr>
+                                        <tr><td><code>tanggal_gabung</code></td><td>DATE</td><td>Wajib diisi</td></tr>
+                                        <tr><td><code>nilai_akhir</code></td><td>INTEGER</td><td>Nullable (0&ndash;100)</td></tr>
+                                        <tr><td><code>status_lulus</code></td><td>VARCHAR(20)</td><td><code>Belajar</code> / <code>Lulus</code></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-light border mb-0 small">
+                        <strong>Aturan Bisnis Khusus Risky:</strong> Satu siswa hanya boleh membuat satu profil portofolio (<code>username_github</code> unik). Pada halaman transkrip/riwayat siswa, tampilkan profil GitHub &amp; avatar siswa (1:1) beserta daftar kelas yang diambil, nilai akhir, dan status kelulusannya (M:N).
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 7 ==================== -->
+                <section class="slide-item" data-title="Rekap & Rubrik Penilaian">
+                    <h2 class="h4 fw-bold border-bottom pb-2 mb-3">Rekapitulasi Studi Kasus &amp; Rubrik Penilaian Praktikum</h2>
+
+                    <h6 class="fw-bold mb-2">Tabel Perbandingan 4 Studi Kasus</h6>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered table-sm align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Peserta</th>
+                                    <th>Nama Proyek</th>
+                                    <th>Relasi 1:1 (Master &harr; Detail)</th>
+                                    <th>Master Kedua</th>
+                                    <th>Tabel Transaksi / Pivot (1:N &amp; M:N)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge text-bg-primary">Diva</span></td>
+                                    <td><code>KlinikSehat</code></td>
+                                    <td><code>pasien</code> &harr; <code>kartu_berobat</code></td>
+                                    <td><code>dokter</code></td>
+                                    <td><code>pemeriksaan</code> (keluhan &amp; diagnosa)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge text-bg-success">Hizam</span></td>
+                                    <td><code>EventKampus</code></td>
+                                    <td><code>peserta</code> &harr; <code>badge_peserta</code></td>
+                                    <td><code>workshop</code></td>
+                                    <td><code>registrasi</code> (kuota kursi &amp; kehadiran)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge text-bg-dark">Baim</span></td>
+                                    <td><code>ArmadaKantor</code></td>
+                                    <td><code>sopir</code> &harr; <code>sim_sopir</code></td>
+                                    <td><code>kendaraan</code></td>
+                                    <td><code>perjalanan</code> (tujuan &amp; status unit)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge text-bg-info">Risky</span></td>
+                                    <td><code>SkillAcademy</code></td>
+                                    <td><code>siswa</code> &harr; <code>profil_siswa</code></td>
+                                    <td><code>kelas</code></td>
+                                    <td><code>pendaftaran_kelas</code> (nilai &amp; kelulusan)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h6 class="fw-bold mb-2">Rubrik Penilaian Hasil Praktikum</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-sm small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="8%">No</th>
+                                    <th width="32%">Komponen Penilaian</th>
+                                    <th>Kriteria Evaluasi</th>
+                                    <th width="12%">Bobot</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>Skema Migration &amp; Database</strong></td>
+                                    <td>Keempat tabel terbentuk di MySQL lengkap dengan Primary Key, Foreign Key, <code>unique()</code> pada relasi 1:1, dan <code>cascadeOnDelete()</code>.</td>
+                                    <td>25%</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>4 Relasi Model Eloquent</strong></td>
+                                    <td>Relasi <code>hasOne</code>, <code>hasMany</code>, <code>belongsTo</code>, dan <code>belongsToMany</code> (dengan <code>withPivot</code>) terdefinisi benar serta bebas N+1 query (<code>with()</code>).</td>
+                                    <td>30%</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>Full CRUD &amp; Upload Storage</strong></td>
+                                    <td>Seluruh operasi Create, Read, Update, Delete berfungsi; gambar tampil via <code>storage:link</code> dan file lama terhapus saat update/delete.</td>
+                                    <td>25%</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>Logika Bisnis &amp; Validasi Form</strong></td>
+                                    <td>Aturan khusus (proteksi duplikat 1:1, sinkronisasi kuota/status/nilai, dan tampilan pesan validasi form Bootstrap) berjalan akurat.</td>
+                                    <td>20%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer Kontrol Tetap di Bawah -->
+<footer class="fixed-bottom bg-white border-top">
+    <div class="progress footer-progress">
+        <div class="progress-bar" id="slideProgressBar" role="progressbar" style="width: 14.28%;"></div>
+    </div>
+    <div class="container-fluid slide-wrapper py-2 d-flex justify-content-between align-items-center">
+        <button type="button" class="btn btn-outline-secondary btn-sm px-3" id="btnPrev">
+            &larr; Sebelumnya
+        </button>
+        <span class="text-secondary small fw-medium" id="bottomSlideIndicator">
+            Slide 1 dari 7
+        </span>
+        <button type="button" class="btn btn-primary btn-sm px-3" id="btnNext">
+            Selanjutnya &rarr;
+        </button>
+    </div>
+</footer>
+
+<!-- Bootstrap 5.3 JS Bundle CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    (function () {
+        const slides = Array.from(document.querySelectorAll('.slide-item'));
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+
+        const topIndicator = document.getElementById('topSlideIndicator');
+        const bottomIndicator = document.getElementById('bottomSlideIndicator');
+        const progressBar = document.getElementById('slideProgressBar');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const slideMenuList = document.getElementById('slideMenuList');
+        const offcanvasEl = document.getElementById('offcanvasSlides');
+
+        // Bangun daftar menu slide di Offcanvas
+        slides.forEach((slide, index) => {
+            const title = slide.getAttribute('data-title') || `Slide ${index + 1}`;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'list-group-item list-group-item-action slide-nav-btn small py-2';
+            btn.textContent = `${index + 1}. ${title}`;
+            btn.addEventListener('click', () => {
+                goToSlide(index);
+                const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+                if (offcanvasInstance) {
+                    offcanvasInstance.hide();
+                }
+            });
+            slideMenuList.appendChild(btn);
+        });
+
+        const menuButtons = Array.from(slideMenuList.querySelectorAll('.slide-nav-btn'));
+
+        // Fungsi pindah slide
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+
+            slides[currentIndex].classList.remove('active');
+            currentIndex = index;
+            slides[currentIndex].classList.add('active');
+
+            const slideNum = currentIndex + 1;
+            topIndicator.textContent = `Slide ${slideNum} / ${totalSlides}`;
+            bottomIndicator.textContent = `Slide ${slideNum} dari ${totalSlides}`;
+            progressBar.style.width = `${(slideNum / totalSlides) * 100}%`;
+
+            btnPrev.disabled = currentIndex === 0;
+            btnNext.disabled = currentIndex === totalSlides - 1;
+
+            menuButtons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === currentIndex);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+        btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+        // Navigasi keyboard (ArrowLeft & ArrowRight)
+        document.addEventListener('keydown', (e) => {
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+            if (e.key === 'ArrowRight') {
+                goToSlide(currentIndex + 1);
+            } else if (e.key === 'ArrowLeft') {
+                goToSlide(currentIndex - 1);
+            }
+        });
+
+        // Inisialisasi slide pertama
+        goToSlide(0);
+    })();
+</script>
+</body>
+</html>
